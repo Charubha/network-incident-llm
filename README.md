@@ -13,6 +13,31 @@ This repository implements **Project 2** (`QLoRA | PyTorch, Transformers, PEFT, 
 
 ---
 
+## Sample Input & Output (`qlora_v1`, Ambiguous Test Log `INC-0582`)
+
+**Input log:**
+```text
+2026-12-27T02:48:47Z clt-access-66 | INFO leases_avail=98 neighbor_ok=true | ERR switch_port=lan0 status=notconnect signal=none
+```
+
+**Model output (valid JSON, schema-compliant, verbatim evidence quotes):**
+```json
+{
+  "category": "link_or_interface",
+  "probable_cause": "The port is physically disconnected or in maintenance mode.",
+  "evidence": [
+    "leases_avail=98 neighbor_ok=true",
+    "signal=none"
+  ],
+  "troubleshooting_steps": [
+    "Locate why lan0 is not connected (transceiver failure, cable break).",
+    "Confirm duplex and flow control settings match the upstream switch."
+  ]
+}
+```
+
+---
+
 ## Project Layout
 
 ```text
