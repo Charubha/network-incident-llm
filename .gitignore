@@ -17,6 +17,7 @@ adapters/*/tokenizer.json
 
 # Local experiment tracking DB & packaged archives
 mlflow.db
+mlflow*.db
 mlflow.db-*
 mlruns/
 *.zip

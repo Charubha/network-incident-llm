@@ -18,11 +18,13 @@ This repository implements **Project 2** (`QLoRA | PyTorch, Transformers, PEFT, 
 ```text
 network-incident-llm/
 ├── adapters/
-│   └── v1/                          # Versioned QLoRA v1 adapter (weights ignored in Git)
-│       ├── adapter_config.json
-│       ├── adapter_model.safetensors
-│       ├── run_metadata.json        # Seed, MLflow run ID, manifest SHA-256s, packages
-│       └── tokenizer_config.json
+│   ├── v1/                          # Versioned QLoRA v1 adapter (weights on HF Hub)
+│   │   ├── adapter_config.json
+│   │   ├── adapter_model.safetensors
+│   │   ├── README.md                # Hugging Face Model Card
+│   │   ├── run_metadata.json        # Seed, MLflow run ID, manifest SHA-256s, packages
+│   │   └── tokenizer_config.json
+│   └── v2/                          # Versioned QLoRA v2 adapter (stronger reg, weights ignored)
 ├── configs/
 │   ├── qlora_v1.yaml                # Reproducible QLoRA v1 config (Qwen2.5-1.5B-Instruct)
 │   └── qlora_v2.yaml                # Phase B config (lower LR, stronger reg, half-epoch eval)
@@ -42,7 +44,10 @@ network-incident-llm/
 │   ├── base/                        # Zero-shot base model metrics, report & predictions
 │   ├── keyword_baseline/            # Saved local keyword baseline metrics & report
 │   ├── qlora_v1/                    # QLoRA v1 metrics, report, predictions & error_analysis.md
-│   └── comparison.md                # Side-by-side table across runs
+│   ├── qlora_v1_merged/             # Merged fp16 QLoRA v1 latency & quality benchmark
+│   ├── qlora_v2/                    # QLoRA v2 metrics, report, predictions & error_analysis.md
+│   ├── qlora_v2_guarded/            # QLoRA v2 with single schema-validated retry
+│   └── comparison.md                # Side-by-side table across all 6 runs
 ├── scripts/
 │   ├── templates_train.py           # 50 distinct train templates (10/cat, 3 variants each)
 │   ├── templates_val_test.py        # 20 val (4/cat) + 25 test (5/cat) templates, 3 variants each
@@ -163,15 +168,16 @@ python scripts/publish_adapter.py --adapter-path adapters/v1 --repo-id Charubha/
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `keyword_baseline` | 36.7% (33/90) | 0.4796 | 20.0% (4/20) | N/A | N/A | N/A | N/A |
 | `base` (`Qwen2.5-1.5B-Instruct`) | 42.2% (38/90) | 0.3444 | 45.0% (9/20) | 98.9% | 95.6% | 95.3% (205/215) | 9,735 / 13,435 ms |
-| **`qlora_v1`** | **85.6% (77/90)** | **0.8660** | **75.0% (15/20)** | **100.0%** | **97.8%** | **98.3% (177/180)** | 14,462 / 19,269 ms |
+| **`qlora_v1`** | **85.6% (77/90)** | **0.8660** | 75.0% (15/20) | **100.0%** | 97.8% | 98.3% (177/180) | 14,462 / 19,269 ms |
+| **`qlora_v1_merged` (`fp16`)** | 84.4% (76/90) | 0.8414 | 70.0% (14/20) | **100.0%** | **100.0%** | 99.4% (174/175) | **3,997 / 5,937 ms** |
+| `qlora_v2` | 83.3% (75/90) | 0.8429 | **80.0% (16/20)** | 98.9% | 97.8% | **100.0% (173/173)** | 14,368 / 19,303 ms |
+| `qlora_v2_guarded` | 83.3% (75/90) | 0.8390 | **80.0% (16/20)** | 98.9% | 98.9% | **100.0% (173/173)** | 14,072 / 19,601 ms |
 
-### `qlora_v1` vs `base` Delta
-- **Macro F1:** **+0.5216** (`0.3444 → 0.8660`)
-- **Accuracy:** **+43.3 pp** (`42.2% → 85.6%`, computed from unrounded `0.8556 − 0.4222`)
-- **Standard accuracy (n=70):** **+47.2 pp** (`41.4% → 88.6%`)
-- **Ambiguous accuracy (n=20):** **+30.0 pp** (`45.0% → 75.0%`)
-- **Valid JSON / Schema / Verbatim evidence:** `+1.1 pp` / `+2.2 pp` / `+3.0 pp` (all-evidence-verbatim: `88.9% → 96.7%`)
-- **Latency tradeoff:** P50 `+4.7s` / P95 `+5.8s` (unmerged 4-bit PEFT inference on T4; merging the adapter or serving with vLLM/SGLang is the next optimization step).
+### Key Phase A & Phase B Takeaways
+- **`qlora_v1` vs `base` (best overall Macro F1):** Macro F1 **+0.5216** (`0.3444 → 0.8660`), Accuracy **+43.3 pp** (`42.2% → 85.6%`), Standard acc **+47.2 pp** (`41.4% → 88.6%`), Ambiguous acc **+30.0 pp** (`45.0% → 75.0%`), Valid JSON/Schema/Verbatim `+1.1 / +2.2 / +3.0 pp`.
+- **`qlora_v1_merged` vs `qlora_v1` (best latency & schema reliability):** Merging into `fp16` cut P50 latency **3.62×** (`14,462 ms → 3,997 ms`) and P95 **3.25×** (`19,269 ms → 5,937 ms`)—**2.4× faster than the unmerged 4-bit base model**—and hit **100.0% valid JSON / 100.0% valid schema / 99.4% verbatim evidence**, with a modest `−0.0246` Macro F1 shift (`0.8660 → 0.8414`).
+- **`qlora_v2` (MLflow `aace040bea854348bb23be2a3d15069c`, `489.1s`, `eval_loss=1.0085`):** Stronger regularization raised **Ambiguous accuracy to 80.0% (+5.0 pp over `v1`)** and **Verbatim evidence to 100.0% (173/173)**, though overall Macro F1 (`0.8429`) stayed slightly below `v1` (`0.8660`), so **`v1` remains the best overall Macro F1 checkpoint**.
+- **`qlora_v2_guarded`:** Single corrective retry eliminated all `invalid_category` errors (`1 → 0`), lifting valid schema from `97.8% → 98.9%` (1 malformed JSON comma remained).
 
 ### `qlora_v1` Error Analysis Summary
 See [`results/qlora_v1/error_analysis.md`](results/qlora_v1/error_analysis.md) for the full breakdown of all 13 test errors (8 standard, 5 ambiguous):

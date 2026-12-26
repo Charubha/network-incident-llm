@@ -1,0 +1,30 @@
+{
+  "version": "v2",
+  "mlflow_run_id": "aace040bea854348bb23be2a3d15069c",
+  "experiment_name": "network-incident-diagnosis",
+  "run_name": "qlora-qwen2.5-1.5b-v2",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "gpu_name": "Tesla T4",
+  "compute_dtype": "torch.float16",
+  "metrics": {
+    "train_loss": 1.3101030014179371,
+    "eval_loss": 1.0085316896438599,
+    "train_runtime_sec": 489.08
+  },
+  "trainable_params": 18464768,
+  "total_params": 907081216,
+  "dataset_manifest_sha256": {
+    "train": "f6d681c616587feb2d9436842edcfb53256c1498004201821c1810880d9c366b",
+    "val": "458227e26b6a168d4f5e1b3a0ab1e15497bf25f3d9225c86abdfc28b57afc559",
+    "system_prompt": "ee6ed0a95d2b023e8baeaa7c7719474af8468ce126d6aaa4aace0063184b6ef1"
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "trl": "1.20.0",
+    "mlflow": "3.19.0"
+  },
+  "git_commit": null
+}

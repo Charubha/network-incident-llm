@@ -168,8 +168,11 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
             self.assertEqual(_sha256_file(sft_path), info["sft_sha256"])
 
     def test_qlora_v1_metadata_matches_manifest(self) -> None:
+        meta_path = ROOT_DIR / "adapters" / "v1" / "run_metadata.json"
+        if not meta_path.exists():
+            self.skipTest("adapters/v1/run_metadata.json not present yet (pre-training / pre-download)")
         manifest = json.loads((ROOT_DIR / "data" / "sft" / "manifest.json").read_text(encoding="utf-8"))
-        meta = json.loads((ROOT_DIR / "adapters" / "v1" / "run_metadata.json").read_text(encoding="utf-8"))
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
         self.assertEqual(meta["dataset_manifest_sha256"]["train"], manifest["splits"]["train"]["sft_sha256"])
         self.assertEqual(meta["dataset_manifest_sha256"]["val"], manifest["splits"]["val"]["sft_sha256"])
         self.assertEqual(meta["dataset_manifest_sha256"]["system_prompt"], manifest["system_prompt_sha256"])

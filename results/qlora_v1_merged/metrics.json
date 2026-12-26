@@ -1,0 +1,99 @@
+{
+  "num_examples": 90,
+  "overall": {
+    "count": 90,
+    "correct": 76,
+    "accuracy": 0.8444,
+    "macro_f1": 0.8414,
+    "weighted_f1": 0.8414,
+    "per_category": {
+      "dns_failure": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 18
+      },
+      "routing_or_bgp": {
+        "precision": 0.8824,
+        "recall": 0.8333,
+        "f1": 0.8571,
+        "support": 18
+      },
+      "firewall_or_acl": {
+        "precision": 0.7826,
+        "recall": 1.0,
+        "f1": 0.878,
+        "support": 18
+      },
+      "link_or_interface": {
+        "precision": 0.7391,
+        "recall": 0.9444,
+        "f1": 0.8293,
+        "support": 18
+      },
+      "dhcp_or_ip_conflict": {
+        "precision": 0.9167,
+        "recall": 0.6111,
+        "f1": 0.7333,
+        "support": 18
+      }
+    }
+  },
+  "standard": {
+    "count": 70,
+    "accuracy": 0.8857,
+    "macro_f1": 0.8869
+  },
+  "ambiguous": {
+    "count": 20,
+    "accuracy": 0.7,
+    "macro_f1": 0.6788
+  },
+  "structured_output": {
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "verbatim_quote_rate": 0.9943,
+    "all_evidence_verbatim_rate": 0.9889,
+    "total_quotes_checked": 175,
+    "verbatim_quotes": 174,
+    "error_counts": {}
+  },
+  "latency_ms": {
+    "mean_ms": 4270.15,
+    "p50_ms": 3997.22,
+    "p95_ms": 5937.03,
+    "min_ms": 2800.48,
+    "max_ms": 6845.35
+  },
+  "confusion": {
+    "dns_failure": {
+      "dns_failure": 15,
+      "routing_or_bgp": 1,
+      "dhcp_or_ip_conflict": 1,
+      "firewall_or_acl": 1
+    },
+    "routing_or_bgp": {
+      "routing_or_bgp": 15,
+      "link_or_interface": 3
+    },
+    "firewall_or_acl": {
+      "firewall_or_acl": 18
+    },
+    "link_or_interface": {
+      "link_or_interface": 17,
+      "firewall_or_acl": 1
+    },
+    "dhcp_or_ip_conflict": {
+      "dhcp_or_ip_conflict": 11,
+      "firewall_or_acl": 3,
+      "link_or_interface": 3,
+      "routing_or_bgp": 1
+    }
+  },
+  "run_name": "qlora_v1_merged",
+  "mode": "merged_torch.float16",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter_path": "adapters/v1",
+  "split": "test",
+  "split_sha256": "94bc86ecbb1d3faccc3295caa1565bf5b99ff91aa77535c4f0a74c7befb00c56"
+}
