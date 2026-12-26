@@ -5,6 +5,7 @@
 > They were generated programmatically with Python for learning and model-development purposes and do **not** contain real production or customer logs.
 
 This repository implements **Project 2** (`QLoRA | PyTorch, Transformers, PEFT, TRL, MLflow`):
+- **Pretrained adapter (`v1`):** [Charubha/qwen2.5-1.5b-network-incident-qlora-v1](https://huggingface.co/Charubha/qwen2.5-1.5b-network-incident-qlora-v1) on Hugging Face Hub.
 - Instruction-tuning workflow to classify network incidents and output structured JSON with verbatim evidence and troubleshooting steps.
 - Deduplicated synthetic data with strict incident/template-level splits and a leakage checker.
 - Reproducible QLoRA training config (`configs/qlora_v1.yaml`), versioned adapters (`adapters/v1/`), and MLflow tracking.
