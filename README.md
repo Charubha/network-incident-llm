@@ -23,7 +23,8 @@ network-incident-llm/
 │       ├── run_metadata.json        # Seed, MLflow run ID, manifest SHA-256s, packages
 │       └── tokenizer_config.json
 ├── configs/
-│   └── qlora_v1.yaml                # Reproducible QLoRA v1 config (Qwen2.5-1.5B-Instruct)
+│   ├── qlora_v1.yaml                # Reproducible QLoRA v1 config (Qwen2.5-1.5B-Instruct)
+│   └── qlora_v2.yaml                # Phase B config (lower LR, stronger reg, half-epoch eval)
 ├── data/
 │   ├── train.json                   # 420 examples (70%) — 84 per category
 │   ├── val.json                     #  90 examples (15%) — 18 per category
@@ -50,7 +51,9 @@ network-incident-llm/
 │   ├── prepare_sft.py               # Builds LF-normalized SFT JSONL files + SHA-256 manifest
 │   ├── keyword_baseline.py          # Tiny keyword-matching baseline on data/test.json
 │   ├── train_qlora.py               # QLoRA fine-tuning (PEFT + TRL + bitsandbytes + MLflow)
-│   ├── evaluate.py                  # Benchmarks base model or adapter (or offline JSONL)
+│   ├── evaluate.py                  # Benchmarks base model or adapter (optional schema retry)
+│   ├── benchmark_merged.py          # Merges adapter (fp16/bf16) and benchmarks latency speedup
+│   ├── publish_adapter.py           # Uploads versioned adapter + model card to HF Hub
 │   ├── error_analysis.py            # Breaks down misclassifications, schema & quote errors
 │   ├── compare_runs.py              # Generates results/comparison.md
 │   └── predict.py                   # Single-log CLI inference
@@ -108,19 +111,38 @@ On this machine, Python 3.13 is available at:
 
 This PC does not have an NVIDIA CUDA GPU (`nvidia-smi` unavailable), so QLoRA training is set up for a **free Google Colab T4 GPU**:
 
-1. Zip `data/`, `scripts/`, `configs/`, and `requirements.txt` into `network-incident-llm.zip`.
+1. Upload `network-incident-llm.zip` (refreshed locally with `data/`, `scripts/`, `configs/`, `tests/`, `requirements.txt`).
 2. Open [`notebooks/train_and_eval_colab.ipynb`](notebooks/train_and_eval_colab.ipynb) in Google Colab.
 3. Select **Runtime -> Change runtime type -> T4 GPU**.
-4. Run cells 1–11 in order:
-   - Benchmarks the **zero-shot base model** (`Qwen/Qwen2.5-1.5B-Instruct`) on `data/test.json`.
-   - Trains **QLoRA adapter `v1`** (`adapters/v1/`) with config `configs/qlora_v1.yaml` and MLflow logging.
-   - Benchmarks **QLoRA `v1`** on `data/test.json` and writes `results/comparison.md`.
-   - Downloads `qlora_v1_artifacts.zip` (`adapters/v1`, `results`, `mlruns`).
+4. Run cells 1–7 to reproduce `base` and `qlora_v1`, or cells 8–14 for **Phase B**:
+   - Merges `adapters/v1` (`merge_and_unload()` in `fp16`) via [`scripts/benchmark_merged.py`](scripts/benchmark_merged.py) to measure latency speedup vs unmerged 4-bit PEFT.
+   - Trains **QLoRA `v2`** ([`configs/qlora_v2.yaml`](configs/qlora_v2.yaml): LR `1.0e-4`, dropout `0.10`, weight decay `0.05`, 2 epochs, half-epoch eval/checkpointing).
+   - Evaluates `qlora_v2` raw + optional schema-validated retry (`--retry-invalid-schema` as `qlora_v2_guarded`).
+   - Updates `results/comparison.md`, runs `error_analysis.py --run qlora_v2`, and downloads `qlora_phase_b_artifacts.zip`.
 
 To browse MLflow logs locally after downloading `mlruns/`:
 ```bash
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
+
+---
+
+## Publishing Adapter Weights (Portfolio Touch)
+
+Large weight binaries (`adapter_model.safetensors`, `tokenizer.json`) are intentionally excluded from Git via `.gitignore`, while [`adapters/v1/README.md`](adapters/v1/README.md) serves as a complete Hugging Face Model Card.
+
+**Option A — Hugging Face Hub:**
+```powershell
+# Preview files & sizes (no login required)
+& "C:\Users\charu\AppData\Local\Python\bin\python3.13.exe" scripts\publish_adapter.py --adapter-path adapters/v1 --repo-id Charubha/qwen2.5-1.5b-network-incident-qlora-v1 --dry-run
+
+# Upload (after `pip install huggingface_hub` and setting $env:HF_TOKEN or `hf auth login`)
+python scripts/publish_adapter.py --adapter-path adapters/v1 --repo-id Charubha/qwen2.5-1.5b-network-incident-qlora-v1
+```
+
+**Option B — GitHub Release:**
+1. Open `https://github.com/Charubha/network-incident-llm/releases/new`.
+2. Create tag `v1.0.0`, attach `adapters/v1/adapter_model.safetensors` (~70.5 MB) and `adapters/v1/tokenizer.json` (~10.9 MB), and publish.
 
 ---
 

@@ -21,11 +21,13 @@ from metrics import classification_metrics, evaluate_predictions, percentile
 from prompt_utils import (
     CATEGORIES,
     SYSTEM_PROMPT,
+    build_category_retry_prompt,
     build_messages,
     build_target_json,
     extract_json_object,
     validate_output_schema,
 )
+from publish_adapter import inspect_adapter_dir
 
 
 def _sha256_file(path: Path) -> str:
@@ -88,6 +90,16 @@ class PromptUtilsTests(unittest.TestCase):
         msgs = build_messages("ERR DENY tcp 443", rec)
         self.assertEqual([m["role"] for m in msgs], ["system", "user", "assistant"])
         self.assertEqual(msgs[2]["content"], build_target_json(rec))
+
+    def test_build_category_retry_prompt(self) -> None:
+        prompt = build_category_retry_prompt(
+            "campus clients fail TLS handshake",
+            '{"category": "tls_failure"}',
+            ["invalid_category:'tls_failure'"],
+        )
+        for cat in CATEGORIES:
+            self.assertIn(f'"{cat}"', prompt)
+        self.assertIn("invalid_category:'tls_failure'", prompt)
 
 
 class MetricsTests(unittest.TestCase):
@@ -161,6 +173,29 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
         self.assertEqual(meta["dataset_manifest_sha256"]["train"], manifest["splits"]["train"]["sft_sha256"])
         self.assertEqual(meta["dataset_manifest_sha256"]["val"], manifest["splits"]["val"]["sft_sha256"])
         self.assertEqual(meta["dataset_manifest_sha256"]["system_prompt"], manifest["system_prompt_sha256"])
+
+    def test_qlora_v2_config_uses_frozen_splits_and_stronger_regularization(self) -> None:
+        v1 = (ROOT_DIR / "configs" / "qlora_v1.yaml").read_text(encoding="utf-8")
+        v2 = (ROOT_DIR / "configs" / "qlora_v2.yaml").read_text(encoding="utf-8")
+        self.assertIn('version: "v2"', v2)
+        self.assertIn('sft_train: "data/sft/train.jsonl"', v2)
+        self.assertIn('sft_val: "data/sft/val.jsonl"', v2)
+        self.assertIn("learning_rate: 1.0e-4", v2)
+        self.assertIn("lora_dropout: 0.10", v2)
+        self.assertIn("weight_decay: 0.05", v2)
+        self.assertIn("eval_steps: 13", v2)
+        self.assertIn("save_steps: 13", v2)
+        self.assertIn('version: "v1"', v1)
+
+    def test_adapter_v1_ready_for_publish(self) -> None:
+        adapter_dir = ROOT_DIR / "adapters" / "v1"
+        if (adapter_dir / "adapter_model.safetensors").exists():
+            files = inspect_adapter_dir(adapter_dir)
+            names = {n for n, _ in files}
+            self.assertIn("adapter_config.json", names)
+            self.assertIn("run_metadata.json", names)
+            card = (adapter_dir / "README.md").read_text(encoding="utf-8")
+            self.assertNotIn("[More Information Needed]", card)
 
 
 if __name__ == "__main__":

@@ -32,7 +32,12 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from metrics import evaluate_predictions, format_metrics_markdown
-from prompt_utils import build_messages
+from prompt_utils import (
+    build_category_retry_prompt,
+    build_messages,
+    extract_json_object,
+    validate_output_schema,
+)
 
 
 def sha256_file(path: Path) -> str:
@@ -79,10 +84,23 @@ def load_model_and_tokenizer(
     return model, tokenizer
 
 
-def generate_one(model: Any, tokenizer: Any, log_text: str, max_new_tokens: int) -> tuple[str, float]:
+def generate_one(
+    model: Any,
+    tokenizer: Any,
+    log_text: str,
+    max_new_tokens: int,
+    user_override: str | None = None,
+) -> tuple[str, float]:
     import torch
 
-    messages = build_messages(log_text, record=None)
+    messages = (
+        [
+            {"role": "system", "content": build_messages(log_text, record=None)[0]["content"]},
+            {"role": "user", "content": user_override},
+        ]
+        if user_override is not None
+        else build_messages(log_text, record=None)
+    )
     prompt = tokenizer.apply_chat_template(
         messages,
         tokenize=False,
@@ -111,6 +129,33 @@ def generate_one(model: Any, tokenizer: Any, log_text: str, max_new_tokens: int)
     generated_ids = output_ids[0][prompt_len:]
     raw_text = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
     return raw_text, round(elapsed_ms, 2)
+
+
+def generate_with_optional_retry(
+    model: Any,
+    tokenizer: Any,
+    log_text: str,
+    max_new_tokens: int,
+    retry_invalid_schema: bool = False,
+) -> tuple[str, float, bool]:
+    raw_out, latency_ms = generate_one(model, tokenizer, log_text, max_new_tokens=max_new_tokens)
+    if not retry_invalid_schema:
+        return raw_out, latency_ms, False
+
+    parsed, parse_err = extract_json_object(raw_out)
+    if parsed is not None:
+        ok, schema_errs = validate_output_schema(parsed)
+        if ok:
+            return raw_out, latency_ms, False
+        errs = schema_errs
+    else:
+        errs = [parse_err or "parse_error"]
+
+    retry_prompt = build_category_retry_prompt(log_text, raw_out, errs)
+    retry_out, retry_ms = generate_one(
+        model, tokenizer, log_text, max_new_tokens=max_new_tokens, user_override=retry_prompt
+    )
+    return retry_out, round(latency_ms + retry_ms, 2), True
 
 
 def log_to_mlflow(
@@ -157,6 +202,11 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--limit", type=int, default=None, help="Optional cap for quick smoke tests")
     parser.add_argument("--no-4bit", action="store_true", help="Disable 4-bit quantization during eval")
+    parser.add_argument(
+        "--retry-invalid-schema",
+        action="store_true",
+        help="Retry once with explicit schema/category guidance when output fails validation",
+    )
     parser.add_argument("--predictions-file", type=str, default=None, help="Score pre-generated JSONL offline (no GPU)")
     parser.add_argument("--log-mlflow", action="store_true")
     parser.add_argument("--mlflow-tracking-uri", type=str, default="sqlite:///mlflow.db")
@@ -201,7 +251,13 @@ def main() -> None:
 
         print(f"Evaluating {len(gold_rows)} rows from {args.split}.json...")
         for idx, row in enumerate(gold_rows, start=1):
-            raw_out, latency_ms = generate_one(model, tokenizer, row["log"], max_new_tokens=args.max_new_tokens)
+            raw_out, latency_ms, retried = generate_with_optional_retry(
+                model,
+                tokenizer,
+                row["log"],
+                max_new_tokens=args.max_new_tokens,
+                retry_invalid_schema=args.retry_invalid_schema,
+            )
             predictions.append({
                 "id": row["id"],
                 "split": args.split,
@@ -210,6 +266,7 @@ def main() -> None:
                 "is_ambiguous": bool(row.get("is_ambiguous", False)),
                 "raw_output": raw_out,
                 "latency_ms": latency_ms,
+                "retried": retried,
             })
             if idx % 10 == 0 or idx == len(gold_rows):
                 print(f"  Completed {idx}/{len(gold_rows)} (last latency={latency_ms:.0f}ms)")

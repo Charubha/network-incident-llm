@@ -53,6 +53,20 @@ def build_target_json(record: dict[str, Any]) -> str:
     return json.dumps(target, ensure_ascii=False)
 
 
+def build_category_retry_prompt(log_text: str, bad_output: str, errors: list[str]) -> str:
+    allowed = ", ".join(f'"{c}"' for c in CATEGORIES)
+    err_summary = "; ".join(errors) if errors else "invalid_json"
+    return (
+        f"Your previous response failed schema validation ({err_summary}).\n"
+        f"Previous output:\n{bad_output.strip()}\n\n"
+        f"Re-diagnose the incident log below and respond ONLY with a valid JSON object using "
+        f'exactly keys "category", "probable_cause", "evidence", "troubleshooting_steps". '
+        f'"category" MUST be one of [{allowed}]. '
+        f'"evidence" MUST contain exact quotes copied verbatim from the log.\n\n'
+        f"{log_text.strip()}"
+    )
+
+
 def build_messages(log_text: str, record: dict[str, Any] | None = None) -> list[dict[str, str]]:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},

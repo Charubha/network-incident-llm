@@ -129,6 +129,11 @@ def build_sft_config(cfg: dict[str, Any], output_dir: Path, use_bf16: bool, use_
     elif "evaluation_strategy" in sig_params:
         kwargs["evaluation_strategy"] = eval_val
 
+    if "eval_steps" in tr and "eval_steps" in sig_params:
+        kwargs["eval_steps"] = int(tr["eval_steps"])
+    if "save_steps" in tr and "save_steps" in sig_params:
+        kwargs["save_steps"] = int(tr["save_steps"])
+
     max_len = int(cfg["model"]["max_seq_length"])
     if "max_length" in sig_params:
         kwargs["max_length"] = max_len
