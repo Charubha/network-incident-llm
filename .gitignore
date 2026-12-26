@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Large model weights & tokenizer binaries (store in HF Hub / Releases / Drive, not Git)
+adapters/*/adapter_model.safetensors
+adapters/*/tokenizer.json
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local experiment tracking DB & packaged archives
+mlflow.db
+mlflow.db-*
+mlruns/
+*.zip
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks checkpoints
+.ipynb_checkpoints/

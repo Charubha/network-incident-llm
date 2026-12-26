@@ -1,0 +1,101 @@
+{
+  "num_examples": 90,
+  "overall": {
+    "count": 90,
+    "correct": 77,
+    "accuracy": 0.8556,
+    "macro_f1": 0.866,
+    "weighted_f1": 0.866,
+    "per_category": {
+      "dns_failure": {
+        "precision": 1.0,
+        "recall": 0.7778,
+        "f1": 0.875,
+        "support": 18
+      },
+      "routing_or_bgp": {
+        "precision": 0.9375,
+        "recall": 0.8333,
+        "f1": 0.8824,
+        "support": 18
+      },
+      "firewall_or_acl": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "support": 18
+      },
+      "link_or_interface": {
+        "precision": 0.8947,
+        "recall": 0.9444,
+        "f1": 0.9189,
+        "support": 18
+      },
+      "dhcp_or_ip_conflict": {
+        "precision": 0.7619,
+        "recall": 0.8889,
+        "f1": 0.8205,
+        "support": 18
+      }
+    }
+  },
+  "standard": {
+    "count": 70,
+    "accuracy": 0.8857,
+    "macro_f1": 0.8993
+  },
+  "ambiguous": {
+    "count": 20,
+    "accuracy": 0.75,
+    "macro_f1": 0.7533
+  },
+  "structured_output": {
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.9778,
+    "verbatim_quote_rate": 0.9833,
+    "all_evidence_verbatim_rate": 0.9667,
+    "total_quotes_checked": 180,
+    "verbatim_quotes": 177,
+    "error_counts": {
+      "invalid_category": 2
+    }
+  },
+  "latency_ms": {
+    "mean_ms": 14663.68,
+    "p50_ms": 14461.96,
+    "p95_ms": 19269.04,
+    "min_ms": 9395.89,
+    "max_ms": 23526.25
+  },
+  "confusion": {
+    "dns_failure": {
+      "dns_failure": 14,
+      "invalid": 2,
+      "dhcp_or_ip_conflict": 2
+    },
+    "routing_or_bgp": {
+      "routing_or_bgp": 15,
+      "link_or_interface": 2,
+      "firewall_or_acl": 1
+    },
+    "firewall_or_acl": {
+      "firewall_or_acl": 15,
+      "dhcp_or_ip_conflict": 3
+    },
+    "link_or_interface": {
+      "link_or_interface": 17,
+      "firewall_or_acl": 1
+    },
+    "dhcp_or_ip_conflict": {
+      "dhcp_or_ip_conflict": 16,
+      "firewall_or_acl": 1,
+      "routing_or_bgp": 1
+    }
+  },
+  "run_name": "qlora_v1",
+  "mode": "adapter",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter_path": "adapters/v1",
+  "split": "test",
+  "split_sha256": "94bc86ecbb1d3faccc3295caa1565bf5b99ff91aa77535c4f0a74c7befb00c56"
+}

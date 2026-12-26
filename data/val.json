@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "INC-0509",
+    "split": "val",
+    "log": "NOTE 2026-09-08T23:07:43Z (mia-node-57): link negotiation clean and policy allows VLAN 143; repeated client DISCOVERs receive NAK from 10.50.243.129.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The DHCP server keeps replying NAK (wrong network), preventing the laptop from obtaining a usable IP.",
+    "evidence": [
+      "link negotiation clean",
+      "receive NAK from 10.50.243.129"
+    ],
+    "troubleshooting_steps": [
+      "Check which subnet scope 10.50.243.129 maps to VLAN 143.",
+      "Release any stale lease state on the laptop.",
+      "Confirm portal access after a valid lease binds."
+    ],
+    "scenario_group": "dh_val_amb_nak_wrong_network",
+    "template_id": "dh_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0492",
+    "split": "val",
+    "log": "2026-08-06T12:21:04Z bos-node-21 | INFO fw_drops=0 | INFO bgp_cfg_diff=none | ERR et-2/0/1 carrier_flaps=12 fcs_err=rising",
+    "category": "link_or_interface",
+    "probable_cause": "Physical link instability and rising FCS errors on the transport port triggered the upper-layer resets and timeouts.",
+    "evidence": [
+      "fw_drops=0",
+      "et-2/0/1 carrier_flaps=12 fcs_err=rising"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling and optics on et-2/0/1.",
+      "Fail traffic to a redundant path while repairing hardware.",
+      "Confirm peering stabilizes once FCS errors stop."
+    ],
+    "scenario_group": "lk_val_amb_carrier_fcs_peering",
+    "template_id": "lk_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0437",
+    "split": "val",
+    "log": "HANDOFF 2026-07-06T21:30:10Z (sea / sea-rtr-59): raw HTTP http://10.50.72.161:8080 -> 200; et-2/0/1 err=0. Lookup ledger-18.stage-south.example hangs; /etc/resolv.conf has 0 nameserver lines (expected 10.50.72.109).",
+    "category": "dns_failure",
+    "probable_cause": "The host has no configured nameserver entry in resolv.conf, so hostname lookups stall while direct IP connections succeed.",
+    "evidence": [
+      "http://10.50.72.161:8080 -> 200",
+      "/etc/resolv.conf has 0 nameserver lines"
+    ],
+    "troubleshooting_steps": [
+      "Restore nameserver 10.50.72.109 in sea-rtr-59 resolver configuration.",
+      "Check what overwrote resolv.conf (NetworkManager, DHCP client, or cloud-init).",
+      "Retest by hostname."
+    ],
+    "scenario_group": "dns_val_amb_missing_resolv_conf",
+    "template_id": "dns_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0489",
+    "split": "val",
+    "log": "ENV_WARN 2026-09-02T17:02:04Z device=sea-rtr-14: et-2/0/1 optic_temp=81C (crit=75C) -> tx_laser_disabled, line_proto=down.",
+    "category": "link_or_interface",
+    "probable_cause": "Transceiver overheating triggered thermal shutdown and took the interface down.",
+    "evidence": [
+      "optic_temp=81C (crit=75C)",
+      "tx_laser_disabled, line_proto=down"
+    ],
+    "troubleshooting_steps": [
+      "Inspect rack airflow, fans, and intake filters.",
+      "Replace the optic if temperature stays elevated after cooling.",
+      "Verify the interface recovers cleanly."
+    ],
+    "scenario_group": "lk_val_optic_overtemp_shutdown",
+    "template_id": "lk_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0487",
+    "split": "val",
+    "log": "ENV_WARN 2026-08-08T10:37:53Z device=mia-leaf-41: Gi1/0/6 optic_temp=85C (crit=75C) -> tx_laser_disabled, line_proto=down.",
+    "category": "link_or_interface",
+    "probable_cause": "Transceiver overheating triggered thermal shutdown and took the interface down.",
+    "evidence": [
+      "optic_temp=85C (crit=75C)",
+      "tx_laser_disabled, line_proto=down"
+    ],
+    "troubleshooting_steps": [
+      "Inspect rack airflow, fans, and intake filters.",
+      "Replace the optic if temperature stays elevated after cooling.",
+      "Verify the interface recovers cleanly."
+    ],
+    "scenario_group": "lk_val_optic_overtemp_shutdown",
+    "template_id": "lk_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0507",
+    "split": "val",
+    "log": "LEASE 2026-08-23T18:05:47Z (sea-hub-02): ip=10.50.162.235 routers=[] can_ping_neighbors=true remote_fail=true.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The assigned DHCP lease omitted option 3 (default gateway), isolating the client to its local subnet.",
+    "evidence": [
+      "routers=[]",
+      "can_ping_neighbors=true remote_fail=true"
+    ],
+    "troubleshooting_steps": [
+      "Configure option 3 (default router) in the subnet scope.",
+      "Renew client leases to pull the updated option.",
+      "Confirm off-subnet connectivity returns."
+    ],
+    "scenario_group": "dh_val_missing_option3_router",
+    "template_id": "dh_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0451",
+    "split": "val",
+    "log": "SYSLOG 2026-07-10T09:49:32Z (sea-leaf-92): %OSPF-4-ERRRCV auth type 2 key verification failed from 10.40.93.127; hello packet discarded.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched MD5 authentication keys caused routing hellos to be discarded and tore down the adjacency.",
+    "evidence": [
+      "key verification failed",
+      "hello packet discarded"
+    ],
+    "troubleshooting_steps": [
+      "Align the MD5 key string and key ID with neighbor 10.40.93.127.",
+      "Use overlapping key-chain windows when rotating keys.",
+      "Confirm neighbor returns to FULL state."
+    ],
+    "scenario_group": "rt_val_md5_auth_mismatch",
+    "template_id": "rt_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0435",
+    "split": "val",
+    "log": "2026-07-02T23:57:27Z app-log [sea-node-49]: discovery qtype=TXT name=events-19.lab-central.example rcode=NXDOMAIN soa_min_ttl=600s cached.",
+    "category": "dns_failure",
+    "probable_cause": "A missing service record was negatively cached, blocking discovery even after changes.",
+    "evidence": [
+      "qtype=TXT name=events-19.lab-central.example rcode=NXDOMAIN",
+      "soa_min_ttl=600s cached"
+    ],
+    "troubleshooting_steps": [
+      "Publish the missing TXT record in the authoritative zone.",
+      "Flush negative cache entries on resolvers serving this cluster.",
+      "Confirm service discovery retrieves the record."
+    ],
+    "scenario_group": "dns_val_negative_cache_srv",
+    "template_id": "dns_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0461",
+    "split": "val",
+    "log": "FW_HIT 2026-09-12T01:37:25Z (mia-srv-28): rule=block-legacy-subnets src=10.40.160.86 dport=443 verdict=reset pkts=+33.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A perimeter packet-filter rule is actively sending TCP RST for the client's source range.",
+    "evidence": [
+      "rule=block-legacy-subnets",
+      "verdict=reset"
+    ],
+    "troubleshooting_steps": [
+      "Check whether 10.40.160.86 belongs in the blocked legacy address group.",
+      "Update the filter object group if migrated legitimately.",
+      "Retest TLS connectivity."
+    ],
+    "scenario_group": "fw_val_block_legacy_rst",
+    "template_id": "fw_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0506",
+    "split": "val",
+    "log": "BOOT_LOG 2026-07-04T08:33:16Z client=sea-hub-63: lease=10.40.189.46/24 opt3_router=NONE; local_ping=OK off_subnet=ENETUNREACH.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The assigned DHCP lease omitted option 3 (default gateway), isolating the client to its local subnet.",
+    "evidence": [
+      "opt3_router=NONE",
+      "off_subnet=ENETUNREACH"
+    ],
+    "troubleshooting_steps": [
+      "Configure option 3 (default router) in the subnet scope.",
+      "Renew client leases to pull the updated option.",
+      "Confirm off-subnet connectivity returns."
+    ],
+    "scenario_group": "dh_val_missing_option3_router",
+    "template_id": "dh_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0449",
+    "split": "val",
+    "log": "SYSLOG 2026-08-04T12:52:48Z (den-hub-81): %OSPF-4-ERRRCV auth type 2 key verification failed from 10.40.165.133; hello packet discarded.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched MD5 authentication keys caused routing hellos to be discarded and tore down the adjacency.",
+    "evidence": [
+      "key verification failed",
+      "hello packet discarded"
+    ],
+    "troubleshooting_steps": [
+      "Align the MD5 key string and key ID with neighbor 10.40.165.133.",
+      "Use overlapping key-chain windows when rotating keys.",
+      "Confirm neighbor returns to FULL state."
+    ],
+    "scenario_group": "rt_val_md5_auth_mismatch",
+    "template_id": "rt_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0444",
+    "split": "val",
+    "log": "PAGER 2026-08-25T09:24:55Z site=den: 10.40.45.180 responds (via dynamic /24), but 10.40.45.50 drops; core RIB shows static 10.40.45.0/25 -> 10.40.45.214 (down).",
+    "category": "routing_or_bgp",
+    "probable_cause": "A stale more-specific /25 static route sends the lower half of the /24 subnet to a dead gateway.",
+    "evidence": [
+      "10.40.45.180 responds (via dynamic /24)",
+      "static 10.40.45.0/25 -> 10.40.45.214 (down)"
+    ],
+    "troubleshooting_steps": [
+      "Remove or update the obsolete static 10.40.45.0/25 route to 10.40.45.214.",
+      "Verify traffic falls back to the dynamic /24 path.",
+      "Audit other routers for leftover migration statics."
+    ],
+    "scenario_group": "rt_val_stale_longer_static",
+    "template_id": "rt_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0466",
+    "split": "val",
+    "log": "AUDIT 2026-07-27T05:16:40Z host=mia-leaf-81: POST alerts-5.stage-south.example:443 category=unapproved_egress action=reset (allowlist_hit=false).",
+    "category": "firewall_or_acl",
+    "probable_cause": "The egress proxy allowlist does not contain the destination domain, resetting outbound calls.",
+    "evidence": [
+      "category=unapproved_egress action=reset",
+      "allowlist_hit=false"
+    ],
+    "troubleshooting_steps": [
+      "Confirm security approval for outbound calls to alerts-5.stage-south.example.",
+      "Add the domain to the proxy allowlist policy.",
+      "Retest the outbound webhook."
+    ],
+    "scenario_group": "fw_val_proxy_egress_allowlist",
+    "template_id": "fw_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0468",
+    "split": "val",
+    "log": "DROP 2026-09-23T13:18:36Z (mia-proxy-96): no preceding permit for 10.40.218.95->10.40.218.70 tcp/1521; hit catch-all rule (82 pkts).",
+    "category": "firewall_or_acl",
+    "probable_cause": "No permit rule exists on the segment filter for the database port, so the catch-all deny drops it.",
+    "evidence": [
+      "no preceding permit",
+      "hit catch-all rule"
+    ],
+    "troubleshooting_steps": [
+      "Add a scoped permit rule for 10.40.218.95 to 10.40.218.70 on TCP/1521.",
+      "Place it above the catch-all deny.",
+      "Verify application connectivity recovers."
+    ],
+    "scenario_group": "fw_val_catchall_db_deny",
+    "template_id": "fw_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0452",
+    "split": "val",
+    "log": "2026-07-21T11:32:57Z mia-proxy-15 ospf-sec: nbr=10.50.220.86 digest_check=0 key_id=2; adjacency reset after dead timer.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched MD5 authentication keys caused routing hellos to be discarded and tore down the adjacency.",
+    "evidence": [
+      "digest_check=0 key_id=2",
+      "adjacency reset"
+    ],
+    "troubleshooting_steps": [
+      "Align the MD5 key string and key ID with neighbor 10.50.220.86.",
+      "Use overlapping key-chain windows when rotating keys.",
+      "Confirm neighbor returns to FULL state."
+    ],
+    "scenario_group": "rt_val_md5_auth_mismatch",
+    "template_id": "rt_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0482",
+    "split": "val",
+    "log": "CHASSIS_LOG 2026-09-22T09:43:30Z mia-hub-75: LAG member em1 state=suspended (rx_lacpdu=0 timeout=90s); bundle bw halved.",
+    "category": "link_or_interface",
+    "probable_cause": "One physical member of the LACP bundle stopped receiving LACPDUs and was suspended.",
+    "evidence": [
+      "LAG member em1 state=suspended",
+      "rx_lacpdu=0 timeout=90s"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling, optics, and LACP mode on em1.",
+      "Verify the partner switch member is up and transmitting LACPDUs.",
+      "Confirm full bundle capacity returns."
+    ],
+    "scenario_group": "lk_val_lacp_member_suspended",
+    "template_id": "lk_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0477",
+    "split": "val",
+    "log": "2026-07-15T15:37:01Z mia-hub-97 int Gi1/0/6: malformed_frames=+1598; cable-test reports impedance fault at 15m.",
+    "category": "link_or_interface",
+    "probable_cause": "A damaged copper cable run is introducing malformed runt/giant frames on the switch port.",
+    "evidence": [
+      "malformed_frames=+1598",
+      "impedance fault at 15m"
+    ],
+    "troubleshooting_steps": [
+      "Replace or re-terminate the damaged horizontal cable run.",
+      "Certify the link with a cable tester.",
+      "Clear counters and confirm frame errors stop."
+    ],
+    "scenario_group": "lk_val_runt_giant_cable_fault",
+    "template_id": "lk_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0496",
+    "split": "val",
+    "log": "2026-08-06T14:02:28Z sea-leaf-85 addr-pool: 10.40.90.0/24 zero unallocated IPs; 15 workstation DISCOVERs unanswered.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The address scope reached 100% utilization with zero free leases left for new clients.",
+    "evidence": [
+      "zero unallocated IPs",
+      "15 workstation DISCOVERs unanswered"
+    ],
+    "troubleshooting_steps": [
+      "Reclaim stale or expired leases.",
+      "Reduce lease duration or expand the subnet scope.",
+      "Confirm queued workstations receive addresses."
+    ],
+    "scenario_group": "dh_val_scope_100pct_queued",
+    "template_id": "dh_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0457",
+    "split": "val",
+    "log": "2026-08-15T06:12:49Z den-node-27 gw-filt: src=10.40.71.202 dst=10.40.71.20:443 matched grp=legacy-blocked -> sent TCP RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A perimeter packet-filter rule is actively sending TCP RST for the client's source range.",
+    "evidence": [
+      "matched grp=legacy-blocked",
+      "sent TCP RST"
+    ],
+    "troubleshooting_steps": [
+      "Check whether 10.40.71.202 belongs in the blocked legacy address group.",
+      "Update the filter object group if migrated legitimately.",
+      "Retest TLS connectivity."
+    ],
+    "scenario_group": "fw_val_block_legacy_rst",
+    "template_id": "fw_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0450",
+    "split": "val",
+    "log": "SYSLOG 2026-08-22T05:31:16Z (bos-node-91): %OSPF-4-ERRRCV auth type 2 key verification failed from 10.40.16.28; hello packet discarded.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched MD5 authentication keys caused routing hellos to be discarded and tore down the adjacency.",
+    "evidence": [
+      "key verification failed",
+      "hello packet discarded"
+    ],
+    "troubleshooting_steps": [
+      "Align the MD5 key string and key ID with neighbor 10.40.16.28.",
+      "Use overlapping key-chain windows when rotating keys.",
+      "Confirm neighbor returns to FULL state."
+    ],
+    "scenario_group": "rt_val_md5_auth_mismatch",
+    "template_id": "rt_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0462",
+    "split": "val",
+    "log": "2026-07-25T10:05:17Z den-srv-81 egress-proxy: host=ledger-13.lab-central.example list_match=0 -> 403/RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "The egress proxy allowlist does not contain the destination domain, resetting outbound calls.",
+    "evidence": [
+      "host=ledger-13.lab-central.example list_match=0",
+      "403/RST"
+    ],
+    "troubleshooting_steps": [
+      "Confirm security approval for outbound calls to ledger-13.lab-central.example.",
+      "Add the domain to the proxy allowlist policy.",
+      "Retest the outbound webhook."
+    ],
+    "scenario_group": "fw_val_proxy_egress_allowlist",
+    "template_id": "fw_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0438",
+    "split": "val",
+    "log": "NOTE 2026-08-03T13:46:58Z [bos] bos-node-58: direct IP works, frame_errors=0; resolv.conf missing 10.50.32.233 so hostname calls for worker-7.stage-south.example stall.",
+    "category": "dns_failure",
+    "probable_cause": "The host has no configured nameserver entry in resolv.conf, so hostname lookups stall while direct IP connections succeed.",
+    "evidence": [
+      "direct IP works",
+      "resolv.conf missing 10.50.32.233"
+    ],
+    "troubleshooting_steps": [
+      "Restore nameserver 10.50.32.233 in bos-node-58 resolver configuration.",
+      "Check what overwrote resolv.conf (NetworkManager, DHCP client, or cloud-init).",
+      "Retest by hostname."
+    ],
+    "scenario_group": "dns_val_amb_missing_resolv_conf",
+    "template_id": "dns_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0508",
+    "split": "val",
+    "log": "NOTE 2026-09-06T01:38:48Z (den-leaf-39): link negotiation clean and policy allows VLAN 177; repeated client DISCOVERs receive NAK from 10.40.216.152.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The DHCP server keeps replying NAK (wrong network), preventing the laptop from obtaining a usable IP.",
+    "evidence": [
+      "link negotiation clean",
+      "receive NAK from 10.40.216.152"
+    ],
+    "troubleshooting_steps": [
+      "Check which subnet scope 10.40.216.152 maps to VLAN 177.",
+      "Release any stale lease state on the laptop.",
+      "Confirm portal access after a valid lease binds."
+    ],
+    "scenario_group": "dh_val_amb_nak_wrong_network",
+    "template_id": "dh_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0430",
+    "split": "val",
+    "log": "INCIDENT_NOTE 2026-09-05T02:06:23Z node=den-hub-45: events-10.stage-south.example chased 20 CNAME hops (a -> b -> a) before aborting with no A record.",
+    "category": "dns_failure",
+    "probable_cause": "A circular CNAME alias chain exceeded hop limits and never resolved to an address.",
+    "evidence": [
+      "chased 20 CNAME hops",
+      "aborting with no A record"
+    ],
+    "troubleshooting_steps": [
+      "Trace the CNAME chain for events-10.stage-south.example to locate the cycle.",
+      "Point the alias directly to the canonical record.",
+      "Flush caches and retest."
+    ],
+    "scenario_group": "dns_val_cname_loop",
+    "template_id": "dns_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0470",
+    "split": "val",
+    "log": "SEC_EVENT 2026-07-11T14:28:16Z box=bos-srv-27: 10.50.16.73 -> 10.50.16.215:1521 matched implicit_default_deny (cnt=42).",
+    "category": "firewall_or_acl",
+    "probable_cause": "No permit rule exists on the segment filter for the database port, so the catch-all deny drops it.",
+    "evidence": [
+      "10.50.16.73 -> 10.50.16.215:1521",
+      "matched implicit_default_deny"
+    ],
+    "troubleshooting_steps": [
+      "Add a scoped permit rule for 10.50.16.73 to 10.50.16.215 on TCP/1521.",
+      "Place it above the catch-all deny.",
+      "Verify application connectivity recovers."
+    ],
+    "scenario_group": "fw_val_catchall_db_deny",
+    "template_id": "fw_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0426",
+    "split": "val",
+    "log": "2026-07-15T10:40:02Z [mia-proxy-87] dig-trace: console-12.lab-central.example CNAME_depth=16 exceeded limit; repeated target seen, final answer empty.",
+    "category": "dns_failure",
+    "probable_cause": "A circular CNAME alias chain exceeded hop limits and never resolved to an address.",
+    "evidence": [
+      "CNAME_depth=16 exceeded limit",
+      "final answer empty"
+    ],
+    "troubleshooting_steps": [
+      "Trace the CNAME chain for console-12.lab-central.example to locate the cycle.",
+      "Point the alias directly to the canonical record.",
+      "Flush caches and retest."
+    ],
+    "scenario_group": "dns_val_cname_loop",
+    "template_id": "dns_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0460",
+    "split": "val",
+    "log": "2026-08-11T21:25:44Z sea-leaf-22 gw-filt: src=10.50.224.38 dst=10.50.224.57:443 matched grp=legacy-blocked -> sent TCP RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A perimeter packet-filter rule is actively sending TCP RST for the client's source range.",
+    "evidence": [
+      "matched grp=legacy-blocked",
+      "sent TCP RST"
+    ],
+    "troubleshooting_steps": [
+      "Check whether 10.50.224.38 belongs in the blocked legacy address group.",
+      "Update the filter object group if migrated legitimately.",
+      "Retest TLS connectivity."
+    ],
+    "scenario_group": "fw_val_block_legacy_rst",
+    "template_id": "fw_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0510",
+    "split": "val",
+    "log": "SUMMARY 2026-09-23T00:27:26Z den/den-hub-16: laptop blocked; speed=1000Mb/Full, vlan=150 policy=pass. Pcap: DISCOVER -> NAK (wrong_net) from 10.40.211.111.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The DHCP server keeps replying NAK (wrong network), preventing the laptop from obtaining a usable IP.",
+    "evidence": [
+      "speed=1000Mb/Full",
+      "DISCOVER -> NAK (wrong_net) from 10.40.211.111"
+    ],
+    "troubleshooting_steps": [
+      "Check which subnet scope 10.40.211.111 maps to VLAN 150.",
+      "Release any stale lease state on the laptop.",
+      "Confirm portal access after a valid lease binds."
+    ],
+    "scenario_group": "dh_val_amb_nak_wrong_network",
+    "template_id": "dh_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0504",
+    "split": "val",
+    "log": "2026-07-07T21:41:32Z mia-hub-58 dhclient: bound 10.40.47.191 (no option 3 supplied); default route absent, only 10.40.47.0/24 reachable.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The assigned DHCP lease omitted option 3 (default gateway), isolating the client to its local subnet.",
+    "evidence": [
+      "no option 3 supplied",
+      "default route absent"
+    ],
+    "troubleshooting_steps": [
+      "Configure option 3 (default router) in the subnet scope.",
+      "Renew client leases to pull the updated option.",
+      "Confirm off-subnet connectivity returns."
+    ],
+    "scenario_group": "dh_val_missing_option3_router",
+    "template_id": "dh_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0429",
+    "split": "val",
+    "log": "TRACE 2026-09-21T13:44:17Z bos-leaf-34: max_cname_restarts hit (16 steps) resolving cache-15.stage-south.example; returned SERVFAIL.",
+    "category": "dns_failure",
+    "probable_cause": "A circular CNAME alias chain exceeded hop limits and never resolved to an address.",
+    "evidence": [
+      "max_cname_restarts hit (16 steps)",
+      "returned SERVFAIL"
+    ],
+    "troubleshooting_steps": [
+      "Trace the CNAME chain for cache-15.stage-south.example to locate the cycle.",
+      "Point the alias directly to the canonical record.",
+      "Flush caches and retest."
+    ],
+    "scenario_group": "dns_val_cname_loop",
+    "template_id": "dns_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0445",
+    "split": "val",
+    "log": "ROUTE_CHK 2026-09-21T02:53:18Z (sea-node-71): lookup 10.50.68.38 matches static /25 -> 10.50.68.150 (dead); lookup 10.50.68.192 matches dynamic /24 (healthy).",
+    "category": "routing_or_bgp",
+    "probable_cause": "A stale more-specific /25 static route sends the lower half of the /24 subnet to a dead gateway.",
+    "evidence": [
+      "matches static /25 -> 10.50.68.150 (dead)",
+      "lookup 10.50.68.192 matches dynamic /24"
+    ],
+    "troubleshooting_steps": [
+      "Remove or update the obsolete static 10.50.68.0/25 route to 10.50.68.150.",
+      "Verify traffic falls back to the dynamic /24 path.",
+      "Audit other routers for leftover migration statics."
+    ],
+    "scenario_group": "rt_val_stale_longer_static",
+    "template_id": "rt_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0455",
+    "split": "val",
+    "log": "2026-08-28T10:56:53Z bos-proxy-16: security stats show 0 blocked flows; link idle (2%). Hub replies 'Net Unreachable' \u2014 `show ip route 10.50.165.0/24` is empty.",
+    "category": "routing_or_bgp",
+    "probable_cause": "The destination subnet is missing from the hub router's routing table, returning ICMP Net Unreachable.",
+    "evidence": [
+      "0 blocked flows",
+      "show ip route 10.50.165.0/24` is empty"
+    ],
+    "troubleshooting_steps": [
+      "Check why 10.50.165.0/24 is not advertised or redistributed to the hub router.",
+      "Inspect export filters on the branch router.",
+      "Retest once the prefix appears in the RIB."
+    ],
+    "scenario_group": "rt_val_amb_rib_missing_net_unreach",
+    "template_id": "rt_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0441",
+    "split": "val",
+    "log": "ROUTER_MSG 2026-08-01T16:05:46Z [sea-leaf-26] OPEN from 10.40.86.239 (AS65126) rejected code=2/7 (local=ipv4-unicast, remote=ipv6-unicast).",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched address-family capabilities in BGP OPEN prevented the session from establishing.",
+    "evidence": [
+      "rejected code=2/7",
+      "local=ipv4-unicast, remote=ipv6-unicast"
+    ],
+    "troubleshooting_steps": [
+      "Compare address-family config with peer 10.40.86.239.",
+      "Align IPv4/IPv6 capabilities on both neighbors.",
+      "Confirm session advances to Established."
+    ],
+    "scenario_group": "rt_val_open_capability_mismatch",
+    "template_id": "rt_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0476",
+    "split": "val",
+    "log": "PORT_ERR 2026-09-10T05:54:03Z (sea-node-17): Gi1/0/6 rx_runts=1341 tdr_distance=20m status=short/open.",
+    "category": "link_or_interface",
+    "probable_cause": "A damaged copper cable run is introducing malformed runt/giant frames on the switch port.",
+    "evidence": [
+      "rx_runts=1341",
+      "tdr_distance=20m status=short/open"
+    ],
+    "troubleshooting_steps": [
+      "Replace or re-terminate the damaged horizontal cable run.",
+      "Certify the link with a cable tester.",
+      "Clear counters and confirm frame errors stop."
+    ],
+    "scenario_group": "lk_val_runt_giant_cable_fault",
+    "template_id": "lk_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0459",
+    "split": "val",
+    "log": "2026-07-08T08:13:33Z mia-srv-28 gw-filt: src=10.40.110.40 dst=10.40.110.184:8443 matched grp=legacy-blocked -> sent TCP RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A perimeter packet-filter rule is actively sending TCP RST for the client's source range.",
+    "evidence": [
+      "matched grp=legacy-blocked",
+      "sent TCP RST"
+    ],
+    "troubleshooting_steps": [
+      "Check whether 10.40.110.40 belongs in the blocked legacy address group.",
+      "Update the filter object group if migrated legitimately.",
+      "Retest TLS connectivity."
+    ],
+    "scenario_group": "fw_val_block_legacy_rst",
+    "template_id": "fw_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0505",
+    "split": "val",
+    "log": "BOOT_LOG 2026-08-23T09:03:31Z client=den-rtr-39: lease=10.40.54.95/24 opt3_router=NONE; local_ping=OK off_subnet=ENETUNREACH.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The assigned DHCP lease omitted option 3 (default gateway), isolating the client to its local subnet.",
+    "evidence": [
+      "opt3_router=NONE",
+      "off_subnet=ENETUNREACH"
+    ],
+    "troubleshooting_steps": [
+      "Configure option 3 (default router) in the subnet scope.",
+      "Renew client leases to pull the updated option.",
+      "Confirm off-subnet connectivity returns."
+    ],
+    "scenario_group": "dh_val_missing_option3_router",
+    "template_id": "dh_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0488",
+    "split": "val",
+    "log": "2026-09-15T03:30:51Z bos-node-06 dom-temp: et-2/0/2 reached 83C; thermal shutdown triggered (oper=down).",
+    "category": "link_or_interface",
+    "probable_cause": "Transceiver overheating triggered thermal shutdown and took the interface down.",
+    "evidence": [
+      "reached 83C",
+      "thermal shutdown triggered"
+    ],
+    "troubleshooting_steps": [
+      "Inspect rack airflow, fans, and intake filters.",
+      "Replace the optic if temperature stays elevated after cooling.",
+      "Verify the interface recovers cleanly."
+    ],
+    "scenario_group": "lk_val_optic_overtemp_shutdown",
+    "template_id": "lk_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0458",
+    "split": "val",
+    "log": "2026-09-12T15:47:37Z bos-proxy-87 gw-filt: src=10.50.201.206 dst=10.50.201.205:443 matched grp=legacy-blocked -> sent TCP RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A perimeter packet-filter rule is actively sending TCP RST for the client's source range.",
+    "evidence": [
+      "matched grp=legacy-blocked",
+      "sent TCP RST"
+    ],
+    "troubleshooting_steps": [
+      "Check whether 10.50.201.206 belongs in the blocked legacy address group.",
+      "Update the filter object group if migrated legitimately.",
+      "Retest TLS connectivity."
+    ],
+    "scenario_group": "fw_val_block_legacy_rst",
+    "template_id": "fw_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0443",
+    "split": "val",
+    "log": "2026-09-14T16:05:43Z bos-hub-82 bgp-open: 10.40.214.52 AS65126 NOTIFICATION 2/7 cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched address-family capabilities in BGP OPEN prevented the session from establishing.",
+    "evidence": [
+      "NOTIFICATION 2/7",
+      "cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1"
+    ],
+    "troubleshooting_steps": [
+      "Compare address-family config with peer 10.40.214.52.",
+      "Align IPv4/IPv6 capabilities on both neighbors.",
+      "Confirm session advances to Established."
+    ],
+    "scenario_group": "rt_val_open_capability_mismatch",
+    "template_id": "rt_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0464",
+    "split": "val",
+    "log": "2026-08-24T19:51:12Z bos-srv-66 egress-proxy: host=worker-15.lab-central.example list_match=0 -> 403/RST.",
+    "category": "firewall_or_acl",
+    "probable_cause": "The egress proxy allowlist does not contain the destination domain, resetting outbound calls.",
+    "evidence": [
+      "host=worker-15.lab-central.example list_match=0",
+      "403/RST"
+    ],
+    "troubleshooting_steps": [
+      "Confirm security approval for outbound calls to worker-15.lab-central.example.",
+      "Add the domain to the proxy allowlist policy.",
+      "Retest the outbound webhook."
+    ],
+    "scenario_group": "fw_val_proxy_egress_allowlist",
+    "template_id": "fw_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0447",
+    "split": "val",
+    "log": "ROUTE_CHK 2026-07-09T19:56:38Z (den-leaf-06): lookup 10.50.91.55 matches static /25 -> 10.50.91.182 (dead); lookup 10.50.91.177 matches dynamic /24 (healthy).",
+    "category": "routing_or_bgp",
+    "probable_cause": "A stale more-specific /25 static route sends the lower half of the /24 subnet to a dead gateway.",
+    "evidence": [
+      "matches static /25 -> 10.50.91.182 (dead)",
+      "lookup 10.50.91.177 matches dynamic /24"
+    ],
+    "troubleshooting_steps": [
+      "Remove or update the obsolete static 10.50.91.0/25 route to 10.50.91.182.",
+      "Verify traffic falls back to the dynamic /24 path.",
+      "Audit other routers for leftover migration statics."
+    ],
+    "scenario_group": "rt_val_stale_longer_static",
+    "template_id": "rt_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0469",
+    "split": "val",
+    "log": "SEC_EVENT 2026-07-13T14:43:50Z box=den-hub-25: 10.50.119.117 -> 10.50.119.118:5432 matched implicit_default_deny (cnt=156).",
+    "category": "firewall_or_acl",
+    "probable_cause": "No permit rule exists on the segment filter for the database port, so the catch-all deny drops it.",
+    "evidence": [
+      "10.50.119.117 -> 10.50.119.118:5432",
+      "matched implicit_default_deny"
+    ],
+    "troubleshooting_steps": [
+      "Add a scoped permit rule for 10.50.119.117 to 10.50.119.118 on TCP/5432.",
+      "Place it above the catch-all deny.",
+      "Verify application connectivity recovers."
+    ],
+    "scenario_group": "fw_val_catchall_db_deny",
+    "template_id": "fw_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0456",
+    "split": "val",
+    "log": "SHIFT_LOG 2026-07-21T08:44:20Z den-hub-33: fw_denies=0, et-2/0/2 util=2%. Trace to 10.40.46.12 halts at hub returning ICMP Type=3 Code=0 (rib_match=none).",
+    "category": "routing_or_bgp",
+    "probable_cause": "The destination subnet is missing from the hub router's routing table, returning ICMP Net Unreachable.",
+    "evidence": [
+      "fw_denies=0",
+      "ICMP Type=3 Code=0 (rib_match=none)"
+    ],
+    "troubleshooting_steps": [
+      "Check why 10.40.46.0/24 is not advertised or redistributed to the hub router.",
+      "Inspect export filters on the branch router.",
+      "Retest once the prefix appears in the RIB."
+    ],
+    "scenario_group": "rt_val_amb_rib_missing_net_unreach",
+    "template_id": "rt_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0502",
+    "split": "val",
+    "log": "2026-09-08T20:13:44Z mia-rtr-13 win-tcpip: event 4199 \u2014 10.50.84.133 answered by 02:2a:4c:e1:a1:33; local NIC pulled offline.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "Another host on the LAN owns the same IPv4 address (Windows Event 4199).",
+    "evidence": [
+      "event 4199",
+      "answered by 02:2a:4c:e1:a1:33"
+    ],
+    "troubleshooting_steps": [
+      "Trace MAC 02:2a:4c:e1:a1:33 in switch CAM tables.",
+      "Correct the duplicate static assignment.",
+      "Re-enable the adapter and renew the lease."
+    ],
+    "scenario_group": "dh_val_windows_event_4199",
+    "template_id": "dh_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0494",
+    "split": "val",
+    "log": "POOL_ALERT 2026-08-24T21:51:01Z server=mia-node-62: scope=10.40.236.0/24 used=100% free=0; queued_requests=9.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The address scope reached 100% utilization with zero free leases left for new clients.",
+    "evidence": [
+      "used=100% free=0",
+      "queued_requests=9"
+    ],
+    "troubleshooting_steps": [
+      "Reclaim stale or expired leases.",
+      "Reduce lease duration or expand the subnet scope.",
+      "Confirm queued workstations receive addresses."
+    ],
+    "scenario_group": "dh_val_scope_100pct_queued",
+    "template_id": "dh_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0495",
+    "split": "val",
+    "log": "2026-09-08T01:51:36Z mia-proxy-52 addr-pool: 10.40.196.0/24 zero unallocated IPs; 9 workstation DISCOVERs unanswered.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The address scope reached 100% utilization with zero free leases left for new clients.",
+    "evidence": [
+      "zero unallocated IPs",
+      "9 workstation DISCOVERs unanswered"
+    ],
+    "troubleshooting_steps": [
+      "Reclaim stale or expired leases.",
+      "Reduce lease duration or expand the subnet scope.",
+      "Confirm queued workstations receive addresses."
+    ],
+    "scenario_group": "dh_val_scope_100pct_queued",
+    "template_id": "dh_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0503",
+    "split": "val",
+    "log": "LEASE 2026-09-14T14:11:46Z (mia-hub-80): ip=10.40.171.52 routers=[] can_ping_neighbors=true remote_fail=true.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The assigned DHCP lease omitted option 3 (default gateway), isolating the client to its local subnet.",
+    "evidence": [
+      "routers=[]",
+      "can_ping_neighbors=true remote_fail=true"
+    ],
+    "troubleshooting_steps": [
+      "Configure option 3 (default router) in the subnet scope.",
+      "Renew client leases to pull the updated option.",
+      "Confirm off-subnet connectivity returns."
+    ],
+    "scenario_group": "dh_val_missing_option3_router",
+    "template_id": "dh_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0440",
+    "split": "val",
+    "log": "2026-08-16T05:36:36Z den-leaf-12 bgp-open: 10.50.196.61 AS65125 NOTIFICATION 2/7 cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched address-family capabilities in BGP OPEN prevented the session from establishing.",
+    "evidence": [
+      "NOTIFICATION 2/7",
+      "cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1"
+    ],
+    "troubleshooting_steps": [
+      "Compare address-family config with peer 10.50.196.61.",
+      "Align IPv4/IPv6 capabilities on both neighbors.",
+      "Confirm session advances to Established."
+    ],
+    "scenario_group": "rt_val_open_capability_mismatch",
+    "template_id": "rt_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0491",
+    "split": "val",
+    "log": "2026-08-22T06:17:09Z sea-node-72 | INFO fw_drops=0 | INFO bgp_cfg_diff=none | ERR enp2s0 carrier_flaps=16 fcs_err=rising",
+    "category": "link_or_interface",
+    "probable_cause": "Physical link instability and rising FCS errors on the transport port triggered the upper-layer resets and timeouts.",
+    "evidence": [
+      "fw_drops=0",
+      "enp2s0 carrier_flaps=16 fcs_err=rising"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling and optics on enp2s0.",
+      "Fail traffic to a redundant path while repairing hardware.",
+      "Confirm peering stabilizes once FCS errors stop."
+    ],
+    "scenario_group": "lk_val_amb_carrier_fcs_peering",
+    "template_id": "lk_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0499",
+    "split": "val",
+    "log": "2026-09-21T13:51:14Z sea-node-28 win-tcpip: event 4199 \u2014 10.40.22.160 answered by 02:2a:4c:4d:5c:d7; local NIC pulled offline.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "Another host on the LAN owns the same IPv4 address (Windows Event 4199).",
+    "evidence": [
+      "event 4199",
+      "answered by 02:2a:4c:4d:5c:d7"
+    ],
+    "troubleshooting_steps": [
+      "Trace MAC 02:2a:4c:4d:5c:d7 in switch CAM tables.",
+      "Correct the duplicate static assignment.",
+      "Re-enable the adapter and renew the lease."
+    ],
+    "scenario_group": "dh_val_windows_event_4199",
+    "template_id": "dh_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0480",
+    "split": "val",
+    "log": "BUNDLE 2026-09-19T03:17:32Z (mia-node-31): enp2s0 -> Down/Standby; LACP_PDU_rx=0 since last interval.",
+    "category": "link_or_interface",
+    "probable_cause": "One physical member of the LACP bundle stopped receiving LACPDUs and was suspended.",
+    "evidence": [
+      "enp2s0 -> Down/Standby",
+      "LACP_PDU_rx=0"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling, optics, and LACP mode on enp2s0.",
+      "Verify the partner switch member is up and transmitting LACPDUs.",
+      "Confirm full bundle capacity returns."
+    ],
+    "scenario_group": "lk_val_lacp_member_suspended",
+    "template_id": "lk_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0500",
+    "split": "val",
+    "log": "LAN_ALERT 2026-08-27T13:52:14Z node=sea-rtr-22: EventID=4199 Source=Tcpip ip=10.40.94.226 remote_mac=02:2c:5e:82:7b:c8 adapter_state=disabled.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "Another host on the LAN owns the same IPv4 address (Windows Event 4199).",
+    "evidence": [
+      "EventID=4199 Source=Tcpip",
+      "ip=10.40.94.226 remote_mac=02:2c:5e:82:7b:c8"
+    ],
+    "troubleshooting_steps": [
+      "Trace MAC 02:2c:5e:82:7b:c8 in switch CAM tables.",
+      "Correct the duplicate static assignment.",
+      "Re-enable the adapter and renew the lease."
+    ],
+    "scenario_group": "dh_val_windows_event_4199",
+    "template_id": "dh_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0475",
+    "split": "val",
+    "log": "HW_DIAG 2026-07-09T02:57:20Z switch=mia-leaf-71: Gi1/0/5 runts=1558 giants=311; TDR pair_b open at 61m.",
+    "category": "link_or_interface",
+    "probable_cause": "A damaged copper cable run is introducing malformed runt/giant frames on the switch port.",
+    "evidence": [
+      "runts=1558",
+      "TDR pair_b open at 61m"
+    ],
+    "troubleshooting_steps": [
+      "Replace or re-terminate the damaged horizontal cable run.",
+      "Certify the link with a cable tester.",
+      "Clear counters and confirm frame errors stop."
+    ],
+    "scenario_group": "lk_val_runt_giant_cable_fault",
+    "template_id": "lk_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0471",
+    "split": "val",
+    "log": "DROP 2026-08-03T16:42:56Z (den-proxy-74): no preceding permit for 10.50.59.16->10.50.59.225 tcp/1521; hit catch-all rule (63 pkts).",
+    "category": "firewall_or_acl",
+    "probable_cause": "No permit rule exists on the segment filter for the database port, so the catch-all deny drops it.",
+    "evidence": [
+      "no preceding permit",
+      "hit catch-all rule"
+    ],
+    "troubleshooting_steps": [
+      "Add a scoped permit rule for 10.50.59.16 to 10.50.59.225 on TCP/1521.",
+      "Place it above the catch-all deny.",
+      "Verify application connectivity recovers."
+    ],
+    "scenario_group": "fw_val_catchall_db_deny",
+    "template_id": "fw_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0498",
+    "split": "val",
+    "log": "2026-08-14T08:14:58Z sea-srv-19 win-tcpip: event 4199 \u2014 10.50.97.217 answered by 02:2c:5e:18:02:98; local NIC pulled offline.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "Another host on the LAN owns the same IPv4 address (Windows Event 4199).",
+    "evidence": [
+      "event 4199",
+      "answered by 02:2c:5e:18:02:98"
+    ],
+    "troubleshooting_steps": [
+      "Trace MAC 02:2c:5e:18:02:98 in switch CAM tables.",
+      "Correct the duplicate static assignment.",
+      "Re-enable the adapter and renew the lease."
+    ],
+    "scenario_group": "dh_val_windows_event_4199",
+    "template_id": "dh_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0465",
+    "split": "val",
+    "log": "AUDIT 2026-07-09T15:53:20Z host=mia-node-03: POST checkout-13.stage-south.example:443 category=unapproved_egress action=reset (allowlist_hit=false).",
+    "category": "firewall_or_acl",
+    "probable_cause": "The egress proxy allowlist does not contain the destination domain, resetting outbound calls.",
+    "evidence": [
+      "category=unapproved_egress action=reset",
+      "allowlist_hit=false"
+    ],
+    "troubleshooting_steps": [
+      "Confirm security approval for outbound calls to checkout-13.stage-south.example.",
+      "Add the domain to the proxy allowlist policy.",
+      "Retest the outbound webhook."
+    ],
+    "scenario_group": "fw_val_proxy_egress_allowlist",
+    "template_id": "fw_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0478",
+    "split": "val",
+    "log": "PORT_ERR 2026-08-15T19:41:27Z (mia-node-27): Gi1/0/5 rx_runts=1149 tdr_distance=60m status=short/open.",
+    "category": "link_or_interface",
+    "probable_cause": "A damaged copper cable run is introducing malformed runt/giant frames on the switch port.",
+    "evidence": [
+      "rx_runts=1149",
+      "tdr_distance=60m status=short/open"
+    ],
+    "troubleshooting_steps": [
+      "Replace or re-terminate the damaged horizontal cable run.",
+      "Certify the link with a cable tester.",
+      "Clear counters and confirm frame errors stop."
+    ],
+    "scenario_group": "lk_val_runt_giant_cable_fault",
+    "template_id": "lk_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0473",
+    "split": "val",
+    "log": "ESCALATION 2026-07-10T10:44:20Z mia/mia-node-45: lease=10.40.38.79 valid, lookup(worker-8.stage-south.example)=10.40.38.43. iptables -nvL OUTPUT: +61 REJECT tcp-reset dpt:5672.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A local iptables OUTPUT rule is rejecting outbound connections to the target port despite valid IP and DNS.",
+    "evidence": [
+      "lookup(worker-8.stage-south.example)=10.40.38.43",
+      "REJECT tcp-reset dpt:5672"
+    ],
+    "troubleshooting_steps": [
+      "Inspect iptables OUTPUT rules on mia-node-45 matching port 5672.",
+      "Remove or narrow the conflicting rule in config management.",
+      "Verify container dials succeed."
+    ],
+    "scenario_group": "fw_val_amb_iptables_output_reject",
+    "template_id": "fw_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0442",
+    "split": "val",
+    "log": "ROUTER_MSG 2026-07-22T10:29:33Z [sea-rtr-29] OPEN from 10.50.177.66 (AS65134) rejected code=2/7 (local=ipv4-unicast, remote=ipv6-unicast).",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched address-family capabilities in BGP OPEN prevented the session from establishing.",
+    "evidence": [
+      "rejected code=2/7",
+      "local=ipv4-unicast, remote=ipv6-unicast"
+    ],
+    "troubleshooting_steps": [
+      "Compare address-family config with peer 10.50.177.66.",
+      "Align IPv4/IPv6 capabilities on both neighbors.",
+      "Confirm session advances to Established."
+    ],
+    "scenario_group": "rt_val_open_capability_mismatch",
+    "template_id": "rt_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0484",
+    "split": "val",
+    "log": "CHASSIS_LOG 2026-07-13T03:41:42Z mia-rtr-42: LAG member et-2/0/2 state=suspended (rx_lacpdu=0 timeout=90s); bundle bw halved.",
+    "category": "link_or_interface",
+    "probable_cause": "One physical member of the LACP bundle stopped receiving LACPDUs and was suspended.",
+    "evidence": [
+      "LAG member et-2/0/2 state=suspended",
+      "rx_lacpdu=0 timeout=90s"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling, optics, and LACP mode on et-2/0/2.",
+      "Verify the partner switch member is up and transmitting LACPDUs.",
+      "Confirm full bundle capacity returns."
+    ],
+    "scenario_group": "lk_val_lacp_member_suspended",
+    "template_id": "lk_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0472",
+    "split": "val",
+    "log": "NOTE 2026-07-27T08:36:07Z (den-hub-35): container dial cache-19.lab-central.example fails; address and lookup pass. Local OUTPUT chain rejected +65 packets on port 9200.",
+    "category": "firewall_or_acl",
+    "probable_cause": "A local iptables OUTPUT rule is rejecting outbound connections to the target port despite valid IP and DNS.",
+    "evidence": [
+      "address and lookup pass",
+      "OUTPUT chain rejected +65 packets on port 9200"
+    ],
+    "troubleshooting_steps": [
+      "Inspect iptables OUTPUT rules on den-hub-35 matching port 9200.",
+      "Remove or narrow the conflicting rule in config management.",
+      "Verify container dials succeed."
+    ],
+    "scenario_group": "fw_val_amb_iptables_output_reject",
+    "template_id": "fw_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0501",
+    "split": "val",
+    "log": "2026-09-03T06:24:20Z sea-proxy-70 win-tcpip: event 4199 \u2014 10.50.142.233 answered by 02:2c:5e:89:93:66; local NIC pulled offline.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "Another host on the LAN owns the same IPv4 address (Windows Event 4199).",
+    "evidence": [
+      "event 4199",
+      "answered by 02:2c:5e:89:93:66"
+    ],
+    "troubleshooting_steps": [
+      "Trace MAC 02:2c:5e:89:93:66 in switch CAM tables.",
+      "Correct the duplicate static assignment.",
+      "Re-enable the adapter and renew the lease."
+    ],
+    "scenario_group": "dh_val_windows_event_4199",
+    "template_id": "dh_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0448",
+    "split": "val",
+    "log": "2026-07-03T22:51:55Z sea-proxy-71 fib: 10.50.185.0/25 [S] via 10.50.185.83 (unreachable) overrides /24; hosts in .1-.126 fail while .129-.254 ping ok.",
+    "category": "routing_or_bgp",
+    "probable_cause": "A stale more-specific /25 static route sends the lower half of the /24 subnet to a dead gateway.",
+    "evidence": [
+      "10.50.185.0/25 [S] via 10.50.185.83 (unreachable)",
+      ".129-.254 ping ok"
+    ],
+    "troubleshooting_steps": [
+      "Remove or update the obsolete static 10.50.185.0/25 route to 10.50.185.83.",
+      "Verify traffic falls back to the dynamic /24 path.",
+      "Audit other routers for leftover migration statics."
+    ],
+    "scenario_group": "rt_val_stale_longer_static",
+    "template_id": "rt_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0423",
+    "split": "val",
+    "log": "Summary|2026-09-24T19:59:25Z|den-proxy-75|88% of lookups for console-19.lab-central.example ended in SERVFAIL; forward target 10.40.74.81:53 timed out (2000ms).",
+    "category": "dns_failure",
+    "probable_cause": "The conditional forward-zone target server is unreachable, causing SERVFAIL responses.",
+    "evidence": [
+      "88% of lookups for console-19.lab-central.example ended in SERVFAIL",
+      "forward target 10.40.74.81:53 timed out"
+    ],
+    "troubleshooting_steps": [
+      "Check service health and reachability of 10.40.74.81.",
+      "Verify conditional forwarding configuration and backup targets.",
+      "Retest lookups once the target responds again."
+    ],
+    "scenario_group": "dns_val_forward_zone_dark",
+    "template_id": "dns_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0454",
+    "split": "val",
+    "log": "2026-09-18T19:17:46Z sea-srv-37: security stats show 0 blocked flows; link idle (2%). Hub replies 'Net Unreachable' \u2014 `show ip route 10.50.200.0/24` is empty.",
+    "category": "routing_or_bgp",
+    "probable_cause": "The destination subnet is missing from the hub router's routing table, returning ICMP Net Unreachable.",
+    "evidence": [
+      "0 blocked flows",
+      "show ip route 10.50.200.0/24` is empty"
+    ],
+    "troubleshooting_steps": [
+      "Check why 10.50.200.0/24 is not advertised or redistributed to the hub router.",
+      "Inspect export filters on the branch router.",
+      "Retest once the prefix appears in the RIB."
+    ],
+    "scenario_group": "rt_val_amb_rib_missing_net_unreach",
+    "template_id": "rt_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0427",
+    "split": "val",
+    "log": "INCIDENT_NOTE 2026-09-13T00:06:25Z node=den-node-20: worker-11.lab-central.example chased 14 CNAME hops (a -> b -> a) before aborting with no A record.",
+    "category": "dns_failure",
+    "probable_cause": "A circular CNAME alias chain exceeded hop limits and never resolved to an address.",
+    "evidence": [
+      "chased 14 CNAME hops",
+      "aborting with no A record"
+    ],
+    "troubleshooting_steps": [
+      "Trace the CNAME chain for worker-11.lab-central.example to locate the cycle.",
+      "Point the alias directly to the canonical record.",
+      "Flush caches and retest."
+    ],
+    "scenario_group": "dns_val_cname_loop",
+    "template_id": "dns_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0490",
+    "split": "val",
+    "log": "2026-08-11T06:13:28Z bos-srv-37 | INFO fw_drops=0 | INFO bgp_cfg_diff=none | ERR et-2/0/2 carrier_flaps=12 fcs_err=rising",
+    "category": "link_or_interface",
+    "probable_cause": "Physical link instability and rising FCS errors on the transport port triggered the upper-layer resets and timeouts.",
+    "evidence": [
+      "fw_drops=0",
+      "et-2/0/2 carrier_flaps=12 fcs_err=rising"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling and optics on et-2/0/2.",
+      "Fail traffic to a redundant path while repairing hardware.",
+      "Confirm peering stabilizes once FCS errors stop."
+    ],
+    "scenario_group": "lk_val_amb_carrier_fcs_peering",
+    "template_id": "lk_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0481",
+    "split": "val",
+    "log": "CHASSIS_LOG 2026-09-24T18:35:29Z bos-proxy-71: LAG member Gi1/0/5 state=suspended (rx_lacpdu=0 timeout=90s); bundle bw halved.",
+    "category": "link_or_interface",
+    "probable_cause": "One physical member of the LACP bundle stopped receiving LACPDUs and was suspended.",
+    "evidence": [
+      "LAG member Gi1/0/5 state=suspended",
+      "rx_lacpdu=0 timeout=90s"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling, optics, and LACP mode on Gi1/0/5.",
+      "Verify the partner switch member is up and transmitting LACPDUs.",
+      "Confirm full bundle capacity returns."
+    ],
+    "scenario_group": "lk_val_lacp_member_suspended",
+    "template_id": "lk_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0439",
+    "split": "val",
+    "log": "2026-08-28T07:13:56Z bos-rtr-28 bgp-open: 10.40.19.59 AS65114 NOTIFICATION 2/7 cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched address-family capabilities in BGP OPEN prevented the session from establishing.",
+    "evidence": [
+      "NOTIFICATION 2/7",
+      "cap_local=AFI1/SAFI1 cap_peer=AFI2/SAFI1"
+    ],
+    "troubleshooting_steps": [
+      "Compare address-family config with peer 10.40.19.59.",
+      "Align IPv4/IPv6 capabilities on both neighbors.",
+      "Confirm session advances to Established."
+    ],
+    "scenario_group": "rt_val_open_capability_mismatch",
+    "template_id": "rt_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0436",
+    "split": "val",
+    "log": "HANDOFF 2026-09-14T01:03:04Z (bos / bos-rtr-14): raw HTTP http://10.50.244.212:8080 -> 200; Gi1/0/5 err=0. Lookup console-12.stage-south.example hangs; /etc/resolv.conf has 0 nameserver lines (expected 10.50.244.52).",
+    "category": "dns_failure",
+    "probable_cause": "The host has no configured nameserver entry in resolv.conf, so hostname lookups stall while direct IP connections succeed.",
+    "evidence": [
+      "http://10.50.244.212:8080 -> 200",
+      "/etc/resolv.conf has 0 nameserver lines"
+    ],
+    "troubleshooting_steps": [
+      "Restore nameserver 10.50.244.52 in bos-rtr-14 resolver configuration.",
+      "Check what overwrote resolv.conf (NetworkManager, DHCP client, or cloud-init).",
+      "Retest by hostname."
+    ],
+    "scenario_group": "dns_val_amb_missing_resolv_conf",
+    "template_id": "dns_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0486",
+    "split": "val",
+    "log": "2026-07-12T22:51:56Z mia-leaf-87 dom-temp: et-2/0/1 reached 81C; thermal shutdown triggered (oper=down).",
+    "category": "link_or_interface",
+    "probable_cause": "Transceiver overheating triggered thermal shutdown and took the interface down.",
+    "evidence": [
+      "reached 81C",
+      "thermal shutdown triggered"
+    ],
+    "troubleshooting_steps": [
+      "Inspect rack airflow, fans, and intake filters.",
+      "Replace the optic if temperature stays elevated after cooling.",
+      "Verify the interface recovers cleanly."
+    ],
+    "scenario_group": "lk_val_optic_overtemp_shutdown",
+    "template_id": "lk_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0479",
+    "split": "val",
+    "log": "PORT_ERR 2026-08-07T20:57:37Z (bos-srv-85): Gi1/0/6 rx_runts=701 tdr_distance=30m status=short/open.",
+    "category": "link_or_interface",
+    "probable_cause": "A damaged copper cable run is introducing malformed runt/giant frames on the switch port.",
+    "evidence": [
+      "rx_runts=701",
+      "tdr_distance=30m status=short/open"
+    ],
+    "troubleshooting_steps": [
+      "Replace or re-terminate the damaged horizontal cable run.",
+      "Certify the link with a cable tester.",
+      "Clear counters and confirm frame errors stop."
+    ],
+    "scenario_group": "lk_val_runt_giant_cable_fault",
+    "template_id": "lk_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0467",
+    "split": "val",
+    "log": "SEC_EVENT 2026-08-08T02:24:17Z box=sea-leaf-14: 10.50.166.149 -> 10.50.166.129:3306 matched implicit_default_deny (cnt=132).",
+    "category": "firewall_or_acl",
+    "probable_cause": "No permit rule exists on the segment filter for the database port, so the catch-all deny drops it.",
+    "evidence": [
+      "10.50.166.149 -> 10.50.166.129:3306",
+      "matched implicit_default_deny"
+    ],
+    "troubleshooting_steps": [
+      "Add a scoped permit rule for 10.50.166.149 to 10.50.166.129 on TCP/3306.",
+      "Place it above the catch-all deny.",
+      "Verify application connectivity recovers."
+    ],
+    "scenario_group": "fw_val_catchall_db_deny",
+    "template_id": "fw_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0421",
+    "split": "val",
+    "log": "METRIC 2026-07-10T04:15:33Z (den-hub-70): ingest-3.lab-central.example rcode=SERVFAIL (98%); upstream socket 10.50.182.136:53 gave 0 replies in 3500ms.",
+    "category": "dns_failure",
+    "probable_cause": "The conditional forward-zone target server is unreachable, causing SERVFAIL responses.",
+    "evidence": [
+      "rcode=SERVFAIL (98%)",
+      "gave 0 replies"
+    ],
+    "troubleshooting_steps": [
+      "Check service health and reachability of 10.50.182.136.",
+      "Verify conditional forwarding configuration and backup targets.",
+      "Retest lookups once the target responds again."
+    ],
+    "scenario_group": "dns_val_forward_zone_dark",
+    "template_id": "dns_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0428",
+    "split": "val",
+    "log": "TRACE 2026-08-01T06:44:28Z mia-node-30: max_cname_restarts hit (24 steps) resolving console-15.lab-central.example; returned SERVFAIL.",
+    "category": "dns_failure",
+    "probable_cause": "A circular CNAME alias chain exceeded hop limits and never resolved to an address.",
+    "evidence": [
+      "max_cname_restarts hit (24 steps)",
+      "returned SERVFAIL"
+    ],
+    "troubleshooting_steps": [
+      "Trace the CNAME chain for console-15.lab-central.example to locate the cycle.",
+      "Point the alias directly to the canonical record.",
+      "Flush caches and retest."
+    ],
+    "scenario_group": "dns_val_cname_loop",
+    "template_id": "dns_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0431",
+    "split": "val",
+    "log": "LOG 2026-09-08T13:23:33Z mia-node-05: checkout-5.stage-south.example (AAAA) -> empty answer, negative TTL=1200s stored.",
+    "category": "dns_failure",
+    "probable_cause": "A missing service record was negatively cached, blocking discovery even after changes.",
+    "evidence": [
+      "checkout-5.stage-south.example (AAAA) -> empty answer",
+      "negative TTL=1200s stored"
+    ],
+    "troubleshooting_steps": [
+      "Publish the missing AAAA record in the authoritative zone.",
+      "Flush negative cache entries on resolvers serving this cluster.",
+      "Confirm service discovery retrieves the record."
+    ],
+    "scenario_group": "dns_val_negative_cache_srv",
+    "template_id": "dns_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0433",
+    "split": "val",
+    "log": "2026-08-18T07:07:11Z app-log [den-srv-04]: discovery qtype=TXT name=ledger-4.stage-south.example rcode=NXDOMAIN soa_min_ttl=600s cached.",
+    "category": "dns_failure",
+    "probable_cause": "A missing service record was negatively cached, blocking discovery even after changes.",
+    "evidence": [
+      "qtype=TXT name=ledger-4.stage-south.example rcode=NXDOMAIN",
+      "soa_min_ttl=600s cached"
+    ],
+    "troubleshooting_steps": [
+      "Publish the missing TXT record in the authoritative zone.",
+      "Flush negative cache entries on resolvers serving this cluster.",
+      "Confirm service discovery retrieves the record."
+    ],
+    "scenario_group": "dns_val_negative_cache_srv",
+    "template_id": "dns_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0497",
+    "split": "val",
+    "log": "SCOPE 2026-08-28T13:11:04Z (den-leaf-15): 10.50.185.0/24 util=1.00 avail=0 waiting_clients=17.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The address scope reached 100% utilization with zero free leases left for new clients.",
+    "evidence": [
+      "util=1.00 avail=0",
+      "waiting_clients=17"
+    ],
+    "troubleshooting_steps": [
+      "Reclaim stale or expired leases.",
+      "Reduce lease duration or expand the subnet scope.",
+      "Confirm queued workstations receive addresses."
+    ],
+    "scenario_group": "dh_val_scope_100pct_queued",
+    "template_id": "dh_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0474",
+    "split": "val",
+    "log": "2026-09-19T06:47:55Z den-rtr-72 | INFO dhcp_ip=10.50.91.76 dns_ans=10.50.91.235 | ERR iptables OUTPUT pkts=+89 REJECT dpt:9200 (tcp-reset)",
+    "category": "firewall_or_acl",
+    "probable_cause": "A local iptables OUTPUT rule is rejecting outbound connections to the target port despite valid IP and DNS.",
+    "evidence": [
+      "dns_ans=10.50.91.235",
+      "iptables OUTPUT pkts=+89 REJECT dpt:9200"
+    ],
+    "troubleshooting_steps": [
+      "Inspect iptables OUTPUT rules on den-rtr-72 matching port 9200.",
+      "Remove or narrow the conflicting rule in config management.",
+      "Verify container dials succeed."
+    ],
+    "scenario_group": "fw_val_amb_iptables_output_reject",
+    "template_id": "fw_val_amb_01",
+    "is_ambiguous": true
+  },
+  {
+    "id": "INC-0422",
+    "split": "val",
+    "log": "2026-09-20T05:57:05Z bos-rtr-16 fwd-stats: zone=lab-central.example target=10.50.236.202 rtt=timeout(5000ms) servfail_rate=67%",
+    "category": "dns_failure",
+    "probable_cause": "The conditional forward-zone target server is unreachable, causing SERVFAIL responses.",
+    "evidence": [
+      "rtt=timeout(5000ms)",
+      "servfail_rate=67%"
+    ],
+    "troubleshooting_steps": [
+      "Check service health and reachability of 10.50.236.202.",
+      "Verify conditional forwarding configuration and backup targets.",
+      "Retest lookups once the target responds again."
+    ],
+    "scenario_group": "dns_val_forward_zone_dark",
+    "template_id": "dns_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0434",
+    "split": "val",
+    "log": "LOG 2026-07-13T20:47:11Z sea-srv-05: events-3.stage-south.example (SRV) -> empty answer, negative TTL=600s stored.",
+    "category": "dns_failure",
+    "probable_cause": "A missing service record was negatively cached, blocking discovery even after changes.",
+    "evidence": [
+      "events-3.stage-south.example (SRV) -> empty answer",
+      "negative TTL=600s stored"
+    ],
+    "troubleshooting_steps": [
+      "Publish the missing SRV record in the authoritative zone.",
+      "Flush negative cache entries on resolvers serving this cluster.",
+      "Confirm service discovery retrieves the record."
+    ],
+    "scenario_group": "dns_val_negative_cache_srv",
+    "template_id": "dns_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0453",
+    "split": "val",
+    "log": "2026-07-15T00:18:37Z mia-hub-20 ospf-sec: nbr=10.40.33.187 digest_check=0 key_id=2; adjacency reset after dead timer.",
+    "category": "routing_or_bgp",
+    "probable_cause": "Mismatched MD5 authentication keys caused routing hellos to be discarded and tore down the adjacency.",
+    "evidence": [
+      "digest_check=0 key_id=2",
+      "adjacency reset"
+    ],
+    "troubleshooting_steps": [
+      "Align the MD5 key string and key ID with neighbor 10.40.33.187.",
+      "Use overlapping key-chain windows when rotating keys.",
+      "Confirm neighbor returns to FULL state."
+    ],
+    "scenario_group": "rt_val_md5_auth_mismatch",
+    "template_id": "rt_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0425",
+    "split": "val",
+    "log": "METRIC 2026-07-11T08:14:29Z (bos-proxy-46): ledger-5.stage-south.example rcode=SERVFAIL (73%); upstream socket 10.50.7.120:53 gave 0 replies in 3500ms.",
+    "category": "dns_failure",
+    "probable_cause": "The conditional forward-zone target server is unreachable, causing SERVFAIL responses.",
+    "evidence": [
+      "rcode=SERVFAIL (73%)",
+      "gave 0 replies"
+    ],
+    "troubleshooting_steps": [
+      "Check service health and reachability of 10.50.7.120.",
+      "Verify conditional forwarding configuration and backup targets.",
+      "Retest lookups once the target responds again."
+    ],
+    "scenario_group": "dns_val_forward_zone_dark",
+    "template_id": "dns_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0463",
+    "split": "val",
+    "log": "AUDIT 2026-07-23T10:45:49Z host=den-hub-82: POST cache-12.stage-south.example:443 category=unapproved_egress action=reset (allowlist_hit=false).",
+    "category": "firewall_or_acl",
+    "probable_cause": "The egress proxy allowlist does not contain the destination domain, resetting outbound calls.",
+    "evidence": [
+      "category=unapproved_egress action=reset",
+      "allowlist_hit=false"
+    ],
+    "troubleshooting_steps": [
+      "Confirm security approval for outbound calls to cache-12.stage-south.example.",
+      "Add the domain to the proxy allowlist policy.",
+      "Retest the outbound webhook."
+    ],
+    "scenario_group": "fw_val_proxy_egress_allowlist",
+    "template_id": "fw_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0483",
+    "split": "val",
+    "log": "2026-07-14T05:08:28Z den-rtr-63 lacp: port=Gi1/0/6 removed from bundle (partner LACPDU expired); active_links=1/2.",
+    "category": "link_or_interface",
+    "probable_cause": "One physical member of the LACP bundle stopped receiving LACPDUs and was suspended.",
+    "evidence": [
+      "removed from bundle",
+      "partner LACPDU expired"
+    ],
+    "troubleshooting_steps": [
+      "Inspect cabling, optics, and LACP mode on Gi1/0/6.",
+      "Verify the partner switch member is up and transmitting LACPDUs.",
+      "Confirm full bundle capacity returns."
+    ],
+    "scenario_group": "lk_val_lacp_member_suspended",
+    "template_id": "lk_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0493",
+    "split": "val",
+    "log": "POOL_ALERT 2026-08-05T17:05:45Z server=den-hub-34: scope=10.40.216.0/24 used=100% free=0; queued_requests=25.",
+    "category": "dhcp_or_ip_conflict",
+    "probable_cause": "The address scope reached 100% utilization with zero free leases left for new clients.",
+    "evidence": [
+      "used=100% free=0",
+      "queued_requests=25"
+    ],
+    "troubleshooting_steps": [
+      "Reclaim stale or expired leases.",
+      "Reduce lease duration or expand the subnet scope.",
+      "Confirm queued workstations receive addresses."
+    ],
+    "scenario_group": "dh_val_scope_100pct_queued",
+    "template_id": "dh_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0432",
+    "split": "val",
+    "log": "2026-09-11T14:10:14Z svc-disc den-srv-89: record_type=AAAA target=ingest-17.stage-south.example status=NOT_FOUND neg_cache_rem=900s.",
+    "category": "dns_failure",
+    "probable_cause": "A missing service record was negatively cached, blocking discovery even after changes.",
+    "evidence": [
+      "status=NOT_FOUND",
+      "neg_cache_rem=900s"
+    ],
+    "troubleshooting_steps": [
+      "Publish the missing AAAA record in the authoritative zone.",
+      "Flush negative cache entries on resolvers serving this cluster.",
+      "Confirm service discovery retrieves the record."
+    ],
+    "scenario_group": "dns_val_negative_cache_srv",
+    "template_id": "dns_val_03",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0446",
+    "split": "val",
+    "log": "PAGER 2026-08-18T04:19:11Z site=mia: 10.50.3.209 responds (via dynamic /24), but 10.50.3.47 drops; core RIB shows static 10.50.3.0/25 -> 10.50.3.110 (down).",
+    "category": "routing_or_bgp",
+    "probable_cause": "A stale more-specific /25 static route sends the lower half of the /24 subnet to a dead gateway.",
+    "evidence": [
+      "10.50.3.209 responds (via dynamic /24)",
+      "static 10.50.3.0/25 -> 10.50.3.110 (down)"
+    ],
+    "troubleshooting_steps": [
+      "Remove or update the obsolete static 10.50.3.0/25 route to 10.50.3.110.",
+      "Verify traffic falls back to the dynamic /24 path.",
+      "Audit other routers for leftover migration statics."
+    ],
+    "scenario_group": "rt_val_stale_longer_static",
+    "template_id": "rt_val_02",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0424",
+    "split": "val",
+    "log": "2026-09-01T20:11:05Z sea-node-98 fwd-stats: zone=lab-central.example target=10.40.125.24 rtt=timeout(3500ms) servfail_rate=86%",
+    "category": "dns_failure",
+    "probable_cause": "The conditional forward-zone target server is unreachable, causing SERVFAIL responses.",
+    "evidence": [
+      "rtt=timeout(3500ms)",
+      "servfail_rate=86%"
+    ],
+    "troubleshooting_steps": [
+      "Check service health and reachability of 10.40.125.24.",
+      "Verify conditional forwarding configuration and backup targets.",
+      "Retest lookups once the target responds again."
+    ],
+    "scenario_group": "dns_val_forward_zone_dark",
+    "template_id": "dns_val_01",
+    "is_ambiguous": false
+  },
+  {
+    "id": "INC-0485",
+    "split": "val",
+    "log": "ENV_WARN 2026-09-05T15:54:53Z device=den-proxy-20: Gi1/0/5 optic_temp=81C (crit=75C) -> tx_laser_disabled, line_proto=down.",
+    "category": "link_or_interface",
+    "probable_cause": "Transceiver overheating triggered thermal shutdown and took the interface down.",
+    "evidence": [
+      "optic_temp=81C (crit=75C)",
+      "tx_laser_disabled, line_proto=down"
+    ],
+    "troubleshooting_steps": [
+      "Inspect rack airflow, fans, and intake filters.",
+      "Replace the optic if temperature stays elevated after cooling.",
+      "Verify the interface recovers cleanly."
+    ],
+    "scenario_group": "lk_val_optic_overtemp_shutdown",
+    "template_id": "lk_val_03",
+    "is_ambiguous": false
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "num_examples": 90,
+  "overall": {
+    "count": 90,
+    "correct": 38,
+    "accuracy": 0.4222,
+    "macro_f1": 0.3444,
+    "weighted_f1": 0.3444,
+    "per_category": {
+      "dns_failure": {
+        "precision": 0.5,
+        "recall": 0.1111,
+        "f1": 0.1818,
+        "support": 18
+      },
+      "routing_or_bgp": {
+        "precision": 0.2941,
+        "recall": 0.8333,
+        "f1": 0.4348,
+        "support": 18
+      },
+      "firewall_or_acl": {
+        "precision": 0.5,
+        "recall": 0.1111,
+        "f1": 0.1818,
+        "support": 18
+      },
+      "link_or_interface": {
+        "precision": 0.6923,
+        "recall": 1.0,
+        "f1": 0.8182,
+        "support": 18
+      },
+      "dhcp_or_ip_conflict": {
+        "precision": 1.0,
+        "recall": 0.0556,
+        "f1": 0.1053,
+        "support": 18
+      }
+    }
+  },
+  "standard": {
+    "count": 70,
+    "accuracy": 0.4143,
+    "macro_f1": 0.3404
+  },
+  "ambiguous": {
+    "count": 20,
+    "accuracy": 0.45,
+    "macro_f1": 0.3638
+  },
+  "structured_output": {
+    "json_valid_rate": 0.9889,
+    "schema_valid_rate": 0.9556,
+    "verbatim_quote_rate": 0.9535,
+    "all_evidence_verbatim_rate": 0.8889,
+    "total_quotes_checked": 215,
+    "verbatim_quotes": 205,
+    "error_counts": {
+      "invalid_category": 3,
+      "no_json_object_found": 1
+    }
+  },
+  "latency_ms": {
+    "mean_ms": 9934.17,
+    "p50_ms": 9734.55,
+    "p95_ms": 13434.87,
+    "min_ms": 6243.69,
+    "max_ms": 15866.56
+  },
+  "confusion": {
+    "dns_failure": {
+      "dns_failure": 2,
+      "link_or_interface": 1,
+      "routing_or_bgp": 11,
+      "firewall_or_acl": 2,
+      "invalid": 2
+    },
+    "routing_or_bgp": {
+      "routing_or_bgp": 15,
+      "invalid": 1,
+      "link_or_interface": 2
+    },
+    "firewall_or_acl": {
+      "routing_or_bgp": 15,
+      "firewall_or_acl": 2,
+      "dns_failure": 1
+    },
+    "link_or_interface": {
+      "link_or_interface": 18
+    },
+    "dhcp_or_ip_conflict": {
+      "routing_or_bgp": 10,
+      "dns_failure": 1,
+      "link_or_interface": 5,
+      "invalid": 1,
+      "dhcp_or_ip_conflict": 1
+    }
+  },
+  "run_name": "base",
+  "mode": "base",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter_path": null,
+  "split": "test",
+  "split_sha256": "94bc86ecbb1d3faccc3295caa1565bf5b99ff91aa77535c4f0a74c7befb00c56"
+}

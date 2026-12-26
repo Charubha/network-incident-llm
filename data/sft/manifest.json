@@ -1,0 +1,57 @@
+{
+  "system_prompt_sha256": "ee6ed0a95d2b023e8baeaa7c7719474af8468ce126d6aaa4aace0063184b6ef1",
+  "categories": [
+    "dns_failure",
+    "routing_or_bgp",
+    "firewall_or_acl",
+    "link_or_interface",
+    "dhcp_or_ip_conflict"
+  ],
+  "splits": {
+    "train": {
+      "source_file": "data/train.json",
+      "source_sha256": "6ed7c93bb80f71b4da7c7cb9546b294bda9d2ff23e49d3c826a4991ca9470ff9",
+      "sft_file": "data/sft/train.jsonl",
+      "sft_sha256": "f6d681c616587feb2d9436842edcfb53256c1498004201821c1810880d9c366b",
+      "num_examples": 420,
+      "num_ambiguous": 60,
+      "category_counts": {
+        "dns_failure": 84,
+        "routing_or_bgp": 84,
+        "firewall_or_acl": 84,
+        "link_or_interface": 84,
+        "dhcp_or_ip_conflict": 84
+      }
+    },
+    "val": {
+      "source_file": "data/val.json",
+      "source_sha256": "26481573b793e02ef6e02c57912e9889be16565e391265d5b2bc925be9e43974",
+      "sft_file": "data/sft/val.jsonl",
+      "sft_sha256": "458227e26b6a168d4f5e1b3a0ab1e15497bf25f3d9225c86abdfc28b57afc559",
+      "num_examples": 90,
+      "num_ambiguous": 15,
+      "category_counts": {
+        "dns_failure": 18,
+        "routing_or_bgp": 18,
+        "firewall_or_acl": 18,
+        "link_or_interface": 18,
+        "dhcp_or_ip_conflict": 18
+      }
+    },
+    "test": {
+      "source_file": "data/test.json",
+      "source_sha256": "94bc86ecbb1d3faccc3295caa1565bf5b99ff91aa77535c4f0a74c7befb00c56",
+      "sft_file": "data/sft/test.jsonl",
+      "sft_sha256": "9d7d886fb71806fab29e27a3702e46182ee7bb0528704fbd9f8c73a5adfae994",
+      "num_examples": 90,
+      "num_ambiguous": 20,
+      "category_counts": {
+        "dns_failure": 18,
+        "routing_or_bgp": 18,
+        "firewall_or_acl": 18,
+        "link_or_interface": 18,
+        "dhcp_or_ip_conflict": 18
+      }
+    }
+  }
+}
