@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network Incident Diagnosis — QLoRA Evaluation Console</title>
+  <meta name="description" content="Reproducible QLoRA fine-tuning, strict leakage validation, merged fp16 latency benchmarking, and verified test-set predictions for network incident diagnosis." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>network-incident-llm</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#errors">Confusion</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#production">Production</a>
+      </nav>
+      <div class="nav-links">
+        <a class="btn-ghost" href="https://github.com/Charubha/network-incident-llm" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-primary" href="https://huggingface.co/Charubha/qwen2.5-1.5b-network-incident-qlora-v1" target="_blank" rel="noopener">HF Adapter v1</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="section hero">
+      <div class="container">
+        <div class="meta-line">
+          <span class="pill pill-neutral">Qwen2.5-1.5B-Instruct</span>
+          <span class="pill pill-neutral">QLoRA / PEFT / TRL / MLflow</span>
+          <span class="pill pill-pass">Leakage Check: PASS</span>
+        </div>
+        <h1>Network Incident Diagnosis with Fine-Tuned LLMs</h1>
+        <p class="lead">
+          Instruction-tuning workflow that classifies raw network incident logs into five fault categories and emits structured JSON with verbatim evidence quotes and ordered troubleshooting steps.
+        </p>
+        <div class="notice">
+          <strong>Evaluation boundary:</strong>
+          All 600 incident logs (420 train / 90 val / 90 test) are synthetic and have not been verified by a networking domain expert. This static console visualizes precomputed Tesla T4 test-set artifacts — not a live hosted LLM endpoint.
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Best Macro F1</div>
+            <div class="kpi-value">0.8660</div>
+            <div class="kpi-sub">qlora_v1 (+0.5216 vs base)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Merged P50 Latency</div>
+            <div class="kpi-value">4.00 s</div>
+            <div class="kpi-sub">3.62x faster than unmerged v1</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Valid Schema / Verbatim</div>
+            <div class="kpi-value">100.0%</div>
+            <div class="kpi-sub">v1_merged schema | v2 verbatim</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ambiguous Accuracy</div>
+            <div class="kpi-value">80.0%</div>
+            <div class="kpi-sub">qlora_v2 (+35.0 pp vs base)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Architecture &amp; Diagnostic Workflow</h2>
+          <p>Click either diagram to inspect at full resolution. Generated deterministically from repository scripts.</p>
+        </div>
+
+        <div class="diagram-stack">
+          <figure class="diagram-card">
+            <figcaption>
+              <span><strong>System Architecture</strong> — Data, training, tracking, evaluation &amp; delivery planes</span>
+              <button type="button" class="link-btn" data-zoom="assets/architecture.svg" data-title="System Architecture">Expand</button>
+            </figcaption>
+            <img src="assets/architecture.svg" alt="System architecture diagram showing Data, QLoRA Training, and Evaluation/Delivery planes" loading="lazy" />
+          </figure>
+
+          <figure class="diagram-card">
+            <figcaption>
+              <span><strong>Inference &amp; Guardrail Workflow</strong> — Dual serving paths, schema retry &amp; deterministic evidence verification</span>
+              <button type="button" class="link-btn" data-zoom="assets/workflow.svg" data-title="Inference &amp; Guardrail Workflow">Expand</button>
+            </figcaption>
+            <img src="assets/workflow.svg" alt="Diagnostic inference and guardrail workflow diagram" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Test-Set Benchmarks (n = 90)</h2>
+          <p>Balanced across 5 categories (18 per class), 25 unseen templates, and 20 ambiguous logs with distracting cues.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="benchmark-table">
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th class="num">Accuracy</th>
+                <th class="num">Macro F1</th>
+                <th class="num">Ambiguous Acc</th>
+                <th class="num">Valid JSON</th>
+                <th class="num">Valid Schema</th>
+                <th class="num">Verbatim Quotes</th>
+                <th class="num">P50 / P95 Latency</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody">
+              <tr><td colspan="8" class="muted">Loading verified benchmark data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="run-notes" id="run-notes"></div>
+
+        <div class="chart-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Quality Metrics by Run</h3>
+              <span class="muted small">Higher is better (%)</span>
+            </div>
+            <div class="legend" id="quality-legend"></div>
+            <div id="quality-chart"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Inference Latency on Tesla T4</h3>
+              <span class="muted small">Lower is better (ms / log)</span>
+            </div>
+            <div class="legend">
+              <span><i class="swatch" style="background:#0F766E"></i>P50 (median)</span>
+              <span><i class="swatch" style="background:#CBD5E1"></i>P95</span>
+            </div>
+            <div id="latency-chart"></div>
+          </div>
+        </div>
+
+        <div class="panel mt-24">
+          <div class="panel-head">
+            <h3>Per-Category F1 Matrix (Test Set, n = 18 per class)</h3>
+            <span class="muted small">Values directly from results/*/metrics.json</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact" id="category-table">
+              <thead><tr id="category-thead"></tr></thead>
+              <tbody id="category-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="errors" class="section section-alt">
+      <div class="container">
+        <div class="section-head head-row">
+          <div>
+            <h2>Confusion Matrix &amp; Schema Errors</h2>
+            <p>Inspect misclassifications and structured-output failures per evaluated run.</p>
+          </div>
+          <label class="control">
+            <span>Run</span>
+            <select id="cm-run-select" aria-label="Select run for confusion matrix"></select>
+          </label>
+        </div>
+
+        <div class="cm-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="cm-title">Confusion Matrix</h3>
+              <span class="muted small">Rows: gold | Columns: predicted</span>
+            </div>
+            <div class="table-wrap" id="cm-container"></div>
+          </div>
+          <div class="panel" id="cm-side">
+            <div class="panel-head">
+              <h3>Error Breakdown</h3>
+            </div>
+            <div id="cm-errors"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Test Prediction Explorer</h2>
+          <p>Side-by-side comparison of all 90 precomputed test-set logs with live verbatim evidence highlighting verified by <code>scripts/verify_output.py</code>.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="control">
+            <span>Run A</span>
+            <select id="exp-run-a"></select>
+          </label>
+          <label class="control">
+            <span>Run B</span>
+            <select id="exp-run-b"></select>
+          </label>
+          <label class="control">
+            <span>Category</span>
+            <select id="exp-category">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Subset</span>
+            <select id="exp-filter">
+              <option value="all">All 90 logs</option>
+              <option value="ambiguous">Ambiguous only (20)</option>
+              <option value="standard">Standard only (70)</option>
+              <option value="diff">Disagreements (A vs B)</option>
+              <option value="errors_b">Run B errors / flagged</option>
+            </select>
+          </label>
+          <label class="control control-grow">
+            <span>Search</span>
+            <input id="exp-search" type="search" placeholder="INC-0582, bpduguard, SERVFAIL..." />
+          </label>
+        </div>
+
+        <div class="explorer-layout">
+          <aside class="item-list" id="exp-list" aria-label="Test incident list"></aside>
+          <div class="item-detail" id="exp-detail">
+            <div class="muted">Select an incident log to inspect outputs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="production" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Reproducibility &amp; Production Readiness</h2>
+          <p>Pinned SHA-256 dataset manifests, leakage margins, MLflow runs, and the gap to operational deployment.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Leakage Gate &amp; Manifest Hashes</h3>
+              <span class="pill pill-pass">PASS</span>
+            </div>
+            <div id="repro-panel"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Versioned Adapters &amp; MLflow Runs</h3>
+            </div>
+            <div id="adapters-panel"></div>
+          </div>
+        </div>
+
+        <div class="panel mt-24">
+          <div class="panel-head">
+            <h3>PoC-to-Production Upgrade Path</h3>
+            <span class="muted small">Explicitly separating verified work from planned operational steps</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Current Repository (Verified PoC)</th>
+                  <th>Production Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Data &amp; Splits</strong></td>
+                  <td>600 synthetic logs, template-level splits, 5 classes</td>
+                  <td>Anonymized real tickets/syslog, PII scrubbing, expert gold set, time-based splits, <code>unknown</code> class</td>
+                </tr>
+                <tr>
+                  <td><strong>Serving &amp; Latency</strong></td>
+                  <td>Merged <code>fp16</code> benchmark (4.0 s P50 on Colab T4)</td>
+                  <td><code>vLLM</code> / <code>SGLang</code> behind authenticated FastAPI, continuous batching, &lt; 1 s P95 SLA</td>
+                </tr>
+                <tr>
+                  <td><strong>Schema Reliability</strong></td>
+                  <td>Optional 1-shot retry + <code>verify_output.py</code> substring check</td>
+                  <td>Grammar / JSON-schema constrained decoding (0% syntax errors) + mandatory evidence check</td>
+                </tr>
+                <tr>
+                  <td><strong>Rollout &amp; Ops</strong></td>
+                  <td>Local MLflow SQLite + GitHub Actions CI + static Pages</td>
+                  <td>Shadow mode, human-in-the-loop override feedback, centralized MLflow registry, drift alerting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MIT License &copy; 2026 Charubha — <code>network-incident-llm</code></span>
+      <div class="footer-links">
+        <a href="https://github.com/Charubha/network-incident-llm" target="_blank" rel="noopener">Repository</a>
+        <a href="https://huggingface.co/Charubha/qwen2.5-1.5b-network-incident-qlora-v1" target="_blank" rel="noopener">Hugging Face v1</a>
+        <a href="data/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="zoom-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modal-title">Diagram</strong>
+        <button type="button" class="btn-ghost" id="modal-close" aria-label="Close diagram">Close</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

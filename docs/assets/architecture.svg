@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="Network Incident Diagnosis — System Architecture">
+  <title>Network Incident Diagnosis — System Architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309" />
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.04" />
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="680" fill="#FFFFFF" />
+
+  <rect x="16" y="16" width="1248" height="648" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="44" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">System Architecture — Network Incident Diagnosis with QLoRA</text>
+  <text x="44" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Reproducible instruction-tuning, leakage validation, experiment tracking, merged fp16 serving, and static evaluation console</text>
+  <rect x="978" y="38" width="258" height="30" rx="15" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="1107" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#475569">Qwen2.5-1.5B-Instruct | Tesla T4</text>
+  <line x1="44" y1="94" x2="1236" y2="94" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="44" y="114" width="1192" height="152" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="64" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#0F766E">PLANE 1</text>
+  <text x="122" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#64748B">DATA GENERATION, LEAKAGE GATE &amp; SFT MANIFEST</text>
+  <text x="1216" y="138" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#64748B">Python 3.13 stdlib (CPU)</text>
+  <rect x="44" y="286" width="1192" height="162" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="64" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#0F766E">PLANE 2</text>
+  <text x="122" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#64748B">QLoRA INSTRUCTION TUNING &amp; MODEL REGISTRY</text>
+  <text x="1216" y="310" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#64748B">Colab Tesla T4 | fp16</text>
+  <rect x="44" y="468" width="1192" height="152" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="64" y="492" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#0F766E">PLANE 3</text>
+  <text x="122" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#64748B">EVALUATION, GUARDRAILS &amp; DELIVERY</text>
+  <text x="1216" y="492" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#64748B">Static CI + GitHub Pages</text>
+  <g filter="url(#card-shadow)">
+    <rect x="68" y="150" width="270" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="68" y="150" width="4" height="98" rx="2" fill="#B45309" />
+    <text x="84" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">1. Incident Corpus</text>
+    <rect x="256.4" y="162" width="71.6" height="20" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+    <text x="292.2" y="175.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#B45309">SYNTHETIC</text>
+    <text x="84" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">600 synthetic logs (5 categories)</text>
+    <text x="84" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">95 templates | 95 ambiguous (15.8%)</text>
+    <text x="84" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">data/train|val|test.json (420/90/90)</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="376" y="150" width="276" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="376" y="150" width="4" height="98" rx="2" fill="#0F766E" />
+    <text x="392" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">2. Strict Leakage Gate</text>
+    <rect x="588.0" y="162" width="54.0" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+    <text x="615.0" y="175.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0F766E">PASS</text>
+    <text x="392" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0 duplicates &amp; entity overlaps</text>
+    <text x="392" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">0 shared 6-grams across splits</text>
+    <text x="392" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">max TF-IDF cos 0.393 &lt; 0.45</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="690" y="150" width="272" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="690" y="150" width="4" height="98" rx="2" fill="#0F766E" />
+    <text x="706" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">3. SFT Prep &amp; Manifest</text>
+    <text x="706" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">LF-normalized JSONL (Win = Linux)</text>
+    <text x="706" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Shared system prompt contract</text>
+    <text x="706" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">data/sft/manifest.json (SHA-256)</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="1000" y="150" width="212" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="1014" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">Baselines &amp; Unit Tests</text>
+    <text x="1014" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Keyword baseline: 0.4796 F1</text>
+    <text x="1014" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Zero-shot base: 0.3444 F1</text>
+    <text x="1014" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">tests/test_pipeline.py</text>
+  </g>
+  <line x1="338" y1="199" x2="374" y2="199" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="652" y1="199" x2="688" y2="199" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <line x1="962" y1="199" x2="998" y2="199" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+  <path d="M 826 248 L 826 270 L 204 270 L 204 322" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <rect x="444" y="260" width="160" height="19" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1" />
+  <text x="524" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#0F766E">verified SHA-256 JSONL</text>
+  <g filter="url(#card-shadow)">
+    <rect x="68" y="324" width="272" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="68" y="324" width="4" height="106" rx="2" fill="#1D4ED8" />
+    <text x="84" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">4. QLoRA Fine-Tuning</text>
+    <text x="84" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">4-bit NF4 double-quant (bitsandbytes)</text>
+    <text x="84" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">LoRA r=16, alpha=32 (all attn + MLP)</text>
+    <text x="84" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">18.5M trainable params (2.04%)</text>
+    <text x="84" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">scripts/train_qlora.py (TRL)</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="378" y="324" width="274" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="378" y="324" width="4" height="106" rx="2" fill="#1D4ED8" />
+    <text x="394" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">5. Versioned Adapters</text>
+    <rect x="583.2" y="336" width="58.8" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="612.6" y="349.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1D4ED8">v1 + v2</text>
+    <text x="394" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">v1 (best F1: 0.8660, LR 2e-4, Ep 1)</text>
+    <text x="394" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">v2 (ablation: 80% amb, 100% quote)</text>
+    <text x="394" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">metadata + SHA-256 pinned</text>
+    <text x="394" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">adapters/v1/ &amp; adapters/v2/</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="690" y="324" width="272" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="690" y="324" width="4" height="106" rx="2" fill="#0F766E" />
+    <text x="706" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">6. Experiment Tracking</text>
+    <rect x="898.0" y="336" width="54.0" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+    <text x="925.0" y="349.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0F766E">MLFLOW</text>
+    <text x="706" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Params, loss curves, eval metrics</text>
+    <text x="706" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Config &amp; manifest artifacts saved</text>
+    <text x="706" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">8 FINISHED runs across v1 &amp; v2</text>
+    <text x="706" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">mlflow.db + mlflow_phase_b.db</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="1000" y="324" width="212" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="1000" y="324" width="4" height="106" rx="2" fill="#1D4ED8" />
+    <text x="1016" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">Hugging Face Hub</text>
+    <rect x="1148.0" y="336" width="54.0" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="1175.0" y="349.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1D4ED8">PUBLIC</text>
+    <text x="1016" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Primary adapter weights</text>
+    <text x="1016" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Complete Model Card</text>
+    <text x="1016" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">70.5 MB safetensors</text>
+    <text x="1016" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">qwen2.5-1.5b-qlora-v1</text>
+  </g>
+  <line x1="340" y1="377" x2="376" y2="377" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <line x1="652" y1="377" x2="688" y2="377" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+  <path d="M 515 324 L 515 304 L 1106 304 L 1106 322" fill="none" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+  <path d="M 515 430 L 515 453 L 204 453 L 204 502" fill="none" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="284" y="443" width="152" height="19" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1" />
+  <text x="360" y="456" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#1D4ED8">adapter safetensors</text>
+  <g filter="url(#card-shadow)">
+    <rect x="68" y="504" width="272" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="68" y="504" width="4" height="98" rx="2" fill="#1D4ED8" />
+    <text x="84" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">7. Merge &amp; Benchmark</text>
+    <rect x="276.0" y="516" width="54.0" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="303.0" y="529.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1D4ED8">3.62x</text>
+    <text x="84" y="552" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">merge_and_unload() -&gt; fp16 weights</text>
+    <text x="84" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">P50: 14,462 ms -&gt; 3,997 ms (3.62x)</text>
+    <text x="84" y="588" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">scripts/benchmark_merged.py</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="378" y="504" width="274" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="378" y="504" width="4" height="98" rx="2" fill="#0F766E" />
+    <text x="394" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">8. Guardrails &amp; Verifier</text>
+    <rect x="557.6" y="516" width="84.4" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+    <text x="599.8" y="529.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0F766E">100% SCHEMA</text>
+    <text x="394" y="552" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Optional 1-shot schema retry</text>
+    <text x="394" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Deterministic substring evidence</text>
+    <text x="394" y="588" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">scripts/verify_output.py</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="690" y="504" width="272" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="690" y="504" width="4" height="98" rx="2" fill="#0F766E" />
+    <text x="706" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">9. Error &amp; Metric Suite</text>
+    <text x="706" y="552" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Macro F1, std/amb, JSON, latency</text>
+    <text x="706" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Per-template confusion breakdown</text>
+    <text x="706" y="588" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">results/*/metrics.json &amp; report</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="1000" y="504" width="212" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="1000" y="504" width="4" height="98" rx="2" fill="#0F766E" />
+    <text x="1016" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#0F172A">10. CI &amp; GitHub Pages</text>
+    <rect x="1130.4" y="516" width="71.6" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+    <text x="1166.2" y="529.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#0F766E">STATIC UI</text>
+    <text x="1016" y="552" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Leakage + unit tests on push</text>
+    <text x="1016" y="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Static Pages &amp; log explorer</text>
+    <text x="1016" y="588" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748B">.github/workflows + docs/</text>
+  </g>
+  <line x1="340" y1="553" x2="376" y2="553" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <line x1="652" y1="553" x2="688" y2="553" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="962" y1="553" x2="998" y2="553" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <text x="44" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Note: All metrics reflect 90 synthetic, non-expert-verified test logs (25 unseen templates, 20 ambiguous) evaluated on a Google Colab Tesla T4 GPU.</text>
+  <text x="1236" y="644" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#64748B">github.com/Charubha/network-incident-llm</text>
+</svg>

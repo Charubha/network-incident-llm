@@ -28,6 +28,7 @@ from prompt_utils import (
     validate_output_schema,
 )
 from publish_adapter import inspect_adapter_dir
+from verify_output import verify_diagnosis_output
 
 
 def _sha256_file(path: Path) -> str:
@@ -199,6 +200,50 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
             self.assertIn("run_metadata.json", names)
             card = (adapter_dir / "README.md").read_text(encoding="utf-8")
             self.assertNotIn("[More Information Needed]", card)
+
+    def test_no_placeholder_model_cards(self) -> None:
+        for ver in ("v1", "v2"):
+            card_path = ROOT_DIR / "adapters" / ver / "README.md"
+            if card_path.exists():
+                self.assertNotIn("[More Information Needed]", card_path.read_text(encoding="utf-8"))
+
+    def test_verify_diagnosis_output_accept_and_flag(self) -> None:
+        log = "2026-12-27T02:48:47Z clt-access-66 | ERR switch_port=lan0 status=notconnect signal=none"
+        good = json.dumps({
+            "category": "link_or_interface",
+            "probable_cause": "Port has no physical link.",
+            "evidence": ["switch_port=lan0 status=notconnect", "signal=none"],
+            "troubleshooting_steps": ["Check cable seating."],
+        })
+        res_ok = verify_diagnosis_output(log, good)
+        self.assertTrue(res_ok["ok"])
+        self.assertEqual(res_ok["action"], "accept")
+        self.assertEqual(res_ok["dropped_quotes"], [])
+
+        bad = json.dumps({
+            "category": "tls_failure",
+            "probable_cause": "Wrong label.",
+            "evidence": ["invented quote"],
+            "troubleshooting_steps": ["Check cert."],
+        })
+        res_bad = verify_diagnosis_output(log, bad)
+        self.assertFalse(res_bad["ok"])
+        self.assertEqual(res_bad["action"], "flag_for_human_review")
+        self.assertEqual(res_bad["dropped_quotes"], ["invented quote"])
+        self.assertTrue(any(e.startswith("invalid_category") for e in res_bad["errors"]))
+
+    def test_pages_artifacts_consistent_with_results(self) -> None:
+        b_path = ROOT_DIR / "docs" / "data" / "benchmarks.json"
+        p_path = ROOT_DIR / "docs" / "data" / "predictions.json"
+        if not (b_path.exists() and p_path.exists()):
+            self.skipTest("docs/data JSON not built yet")
+        b = json.loads(b_path.read_text(encoding="utf-8"))
+        p = json.loads(p_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(b["runs"]), 6)
+        self.assertEqual(len(p["items"]), 90)
+        by_run = {r["run_name"]: r for r in b["runs"]}
+        qlora_v1_disk = json.loads((ROOT_DIR / "results" / "qlora_v1" / "metrics.json").read_text(encoding="utf-8"))
+        self.assertEqual(by_run["qlora_v1"]["overall"]["macro_f1"], qlora_v1_disk["overall"]["macro_f1"])
 
 
 if __name__ == "__main__":
