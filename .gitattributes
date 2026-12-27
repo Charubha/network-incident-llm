@@ -1,0 +1,15 @@
+# Enforce LF line endings across Windows, macOS, and Linux so SHA-256 manifests match in CI.
+* text=auto eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.safetensors binary
+*.zip binary
+*.db binary

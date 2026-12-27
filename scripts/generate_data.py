@@ -283,7 +283,7 @@ def write_review_sample(test_records: list[dict], out_path: Path, sample_size: i
             lines.append(f"{s_idx}. {step}")
         lines.extend(["", "---", ""])
 
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    out_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -305,7 +305,7 @@ def main() -> None:
         total_removed += removed
         all_splits[split_name] = records
         out_file = DATA_DIR / f"{split_name}.json"
-        out_file.write_text(json.dumps(records, indent=2), encoding="utf-8")
+        out_file.write_text(json.dumps(records, indent=2), encoding="utf-8", newline="\n")
 
     write_review_sample(all_splits["test"], DATA_DIR / "review_sample.md", sample_size=20)
 

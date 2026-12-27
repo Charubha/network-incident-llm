@@ -38,7 +38,7 @@
     "splits": {
       "train": {
         "source_file": "data/train.json",
-        "source_sha256": "6ed7c93bb80f71b4da7c7cb9546b294bda9d2ff23e49d3c826a4991ca9470ff9",
+        "source_sha256": "91ea65c90adeee824dce1d6cc8dae5a2d616675457c0795a3974c233f11c6fae",
         "sft_file": "data/sft/train.jsonl",
         "sft_sha256": "f6d681c616587feb2d9436842edcfb53256c1498004201821c1810880d9c366b",
         "num_examples": 420,
@@ -53,7 +53,7 @@
       },
       "val": {
         "source_file": "data/val.json",
-        "source_sha256": "26481573b793e02ef6e02c57912e9889be16565e391265d5b2bc925be9e43974",
+        "source_sha256": "34523c11bfc34ba795e1bc85e1ab612577b6bd17922228566d883b5c8c22be99",
         "sft_file": "data/sft/val.jsonl",
         "sft_sha256": "458227e26b6a168d4f5e1b3a0ab1e15497bf25f3d9225c86abdfc28b57afc559",
         "num_examples": 90,
@@ -68,7 +68,7 @@
       },
       "test": {
         "source_file": "data/test.json",
-        "source_sha256": "94bc86ecbb1d3faccc3295caa1565bf5b99ff91aa77535c4f0a74c7befb00c56",
+        "source_sha256": "bdc8504316ed2c923e15260d5140da5fbc3768a966201c8fb3532a928d881fce",
         "sft_file": "data/sft/test.jsonl",
         "sft_sha256": "9d7d886fb71806fab29e27a3702e46182ee7bb0528704fbd9f8c73a5adfae994",
         "num_examples": 90,
